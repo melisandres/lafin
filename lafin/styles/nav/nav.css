@@ -1,0 +1,47 @@
+/*nav includes everythng on the top of the screen:
+the menu, a current page text, and a page description*/
+nav{
+    grid-area: nav;
+    height: 135px;
+    margin-top: 2px;/*keeps top dotted-line visible*/
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: left;
+    align-content: flex-start;
+    background-color: lightgray;
+    border-color: grey;
+    border-style: dashed;
+    border-width: 1px;
+    border-left: none;
+    border-right:none;
+    z-index:1;
+}
+
+/*these make sure that the a and ul elements
+inside nav are properly styled 
+HOWEVER, they affect all elements of the menu
+these styles need to be cleaned up, so that 
+it's clear what style is responsible for what*/
+nav ul{
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+  }
+
+nav a{
+    display: inline-block;
+    color: #000;
+    text-align: center;
+    padding: 10px 10px;
+    text-decoration: none;
+}
+
+nav .lafin{
+    display: inline-block;
+
+}
+
+nav .current-page{
+    display: inline-block;
+}

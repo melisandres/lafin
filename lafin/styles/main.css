@@ -1,0 +1,8 @@
+/*redoing the css*/
+@import url(styles.css);
+
+/*nav*/
+@import url(nav/nav.css);
+@import url(nav/description.css);
+@import url(nav/nav-menu.css);
+@import url(nav/title-area.css);

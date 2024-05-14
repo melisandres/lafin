@@ -24,12 +24,6 @@
 
 <!--- Centre page -->
 
-<!--- Aside Left-->
-<aside class="periods">
-	<?php include 'includes/aside-left.php'; ?>
-</aside>
-<!--- End Aside Left-->
-
 <!--- Centre image -->
 <section class="c-image" id="c-image">
 	<?php $page ='academics'; include 'includes/c-image.php'; ?>
@@ -43,6 +37,12 @@
 	</article>
 </section>
 <!--- End Centre text -->
+
+<!--- Aside Left-->
+<aside class="periods">
+	<?php include 'includes/aside-left.php'; ?>
+</aside>
+<!--- End Aside Left-->
 
 <!--- End Centre page -->
 

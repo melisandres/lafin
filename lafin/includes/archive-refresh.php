@@ -22,7 +22,7 @@ $refresh = $_POST["refresh"];
 function resetOnDisplay($index, $data){
     $newDisplay = array ();
     foreach($data as $value){
-        if ($index==$value[index]){
+        if ($index==$value['index']){
             $newDisplay = $value; 
         }
     }

@@ -4,7 +4,8 @@ html{
 }
 body{
     display:grid;
-    grid-template-columns: 220px 600px 1fr;
+    /*grid-template-columns: 220px 600px 1fr;*/
+    grid-template-columns: 220px 1fr 1fr;
     grid-template-rows: 135px 1fr 30px;
     grid-template-areas:
     "nav nav nav"
@@ -38,46 +39,36 @@ both image and figcaption */
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    z-index: 0;  
-    /*overflow: hidden;*/
-    overflow: auto;
 }
 
 .center-image{
-    display: table;
-    width: 500px;
-    height: 500px;
-    background-color: black;
+    display: flex;
+    flex-direction: column;
     border-width: 0em;
-    /*text-align: center;*/
+    justify-content: space-between;
+    align-items: stretch;
+    width: 100%;
 }
 
 figcaption{
-    display: table-caption; 
-    caption-side: bottom;
-    margin-top: 10px;
-    /*background-color:white;*/
+    background-color: white;
+    padding-top: 10px;
     text-align: right;
 }
-
+ 
 .cell{
-    display:table-cell;
-    vertical-align: middle;
-    text-align: center;
-}
+    display: block; 
+    overflow: hidden;
+/*     object-fit: cover;
+    margin: auto; */
+} 
 
 
 img {
-    /*margin-top: auto;
-    display: table-cell;
-    vertical-align: middle;*/
-    display: table;
-    margin-left: auto;
-    margin-right:auto;
-    max-height: 500px;
-    max-width: 500px;
+    max-height: 550px;
+    width: 100%;
     border-width: 0em;
-    border-color: black;  
+    object-fit: contain; 
 }
 
 /*this styles the center text*/
@@ -244,109 +235,21 @@ which is at the foot of the page*/
 .join-us:hover{
     background-color: gold;
     color:whitesmoke;
-  }
+}
 
-/*nav includes everythng on the top of the screen:
-the menu, a current page text, and a page description*/
-nav{
-    grid-area: nav;
-    height: 135px;
-    margin-top: 2px;/*keeps top dotted-line visible*/
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    justify-content: left;
-    align-content: flex-start;
-    background-color: lightgray;
-    border-color: grey;
-    border-style: dashed;
-    border-width: 1px;
-    border-left: none;
-    border-right:none;
-    z-index:1;
-    }
+
 
     
-nav .title-area{
-    padding-left: 0px;
-    margin-top: 15px;
-    width: 25vw;
-    min-width: 320px;
-    text-align: left;
-    margin-left: -50px;
-}
-
-nav .lafin{
-    display: inline-block;
-
-}
-
-nav .current-page{
-    display: inline-block;
-}
 
 
-nav .description{
-    text-align: left;
-    color: grey;
-    flex-grow: 1;
-    padding-top: 15px;
-    padding-left: 20px;
-    padding-right: 15px;
-    border-left: grey;
-    border-width: 0px 0px 0px 1px;
-    border-style: dashed;
-    overflow: scroll;
-}
 
-/*the menu itself is a collection of:
-logo, buttons, and "menu-items".
-these are displayed in a css grid*/
-.nav-menu{
-    display: grid;
-    grid-template-columns: 160px;
-    margin-right: 60px;
-    grid-template-rows: 50px 30px 100px;
-    grid-template-areas:
-    "logo"
-    "lafinButtons"
-    "menuItems";
-    gap: 0.5rem;
-}
-nav .logo{
-    grid-area: logo;
-    font-size: 40px;
-    text-align: center;
-}
-nav .lafinButtons{
-    grid-area: buttons;
-    display: flex;
-    justify-content: space-between;
-}
-nav .menu-items{
-    grid-area: menuItems;
-    justify-self: center;
-}
 
-/*these make sure that the a and ul elements
-inside nav are properly styled 
-HOWEVER, they affect all elements of the menu
 
-these styles need to be cleaned up, so that 
-it's clear what style is responsible for what*/
-nav ul{
-    list-style-type: none;
-    margin: 0;
-    padding: 0;
-  }
 
-nav a{
-    display: inline-block;
-    color: #000;
-    text-align: center;
-    padding: 10px 10px;
-    text-decoration: none;
-}
+
+
+
+
 
 /*in the time-line, there are titles for each node
 these are "info"*/
@@ -414,6 +317,10 @@ It should probably be renamed... */
     list-style-type: none;
 }
 
+.time-line.empty-period{
+    height: 80px;
+}
+
 /*this is the active color for time-line node*/
 .p-active:not(.bod){
     background-color: firebrick;
@@ -475,7 +382,7 @@ encapsulate certain parts of the time-line*/
     position: relative;
     margin-left: 50px;
     height: auto;
-    min-height: 80px;
+/*     min-height: 80px; */
     width: 50px;
     border: 1px solid gold;
     border-right: 0;
@@ -493,6 +400,7 @@ encapsulate certain parts of the time-line*/
     background-color: grey;
     margin-left: 37px;
     z-index: 1;
+    height: 20px;
 }
 /*these are the years that punctuate the time-line*/
 .timeline-year{
@@ -547,36 +455,29 @@ aside {
   }
   */
 
+  @media screen and (max-width: 100px){
+
+  }  
+
   @media screen and (max-width: 768px){  
 
         .c-text{
-            width: 100vw;
+            height: fit-content;
+            flex-grow: 1; 
         }
 
         body{
-            display: grid;
-            grid-template-columns: 69vw 80vw;
-            grid-template-rows: 30px 1fr 1fr 30px;
-            grid-template-areas:
-            "nav nav"
-            "left c-image"
-            "left c-text"
-            "bottom bottom";
-            height: 100vh;
+            display: flex;
+            flex-direction: column;
             margin: 0px;
             padding: 0px;
             overflow-y: scroll;
             overflow-x: scroll;
         }
-        nav .title-area{
-            padding-left: 0px;
-            margin-top: 15px;
-            width: 25vw;
-            /*min-width: 200px;*/
-            text-align: left;
-            margin-left: -50px;
-        }
 
+        /*the nav seems to be changed here... but I'd like to go line 
+        by line and only keep the lines that have actually been changed... 
+        I have the sneeky suspicion that not everything has been changed*/
         nav .logo{
             grid-area: logo;
             font-size: 35px;
@@ -622,7 +523,7 @@ aside {
         nav .description{
             text-align: left;
             color: grey;
-            flex-grow: 1;
+/*             flex-grow: 1; */
             padding-top: 15px;
             padding-left: 20px;
             padding-right: 15px;
@@ -631,50 +532,9 @@ aside {
             border-style: dashed;
             overflow: scroll;
         }
-        .center-image{
-            display: table;
-            width: 700px;
-            height: 700px;
-            background-color: black;
-            border-width: 0em;
-        }
 
-        .c-image{
-            grid-area: c-image;
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            z-index: 0;  
-            /*overflow: hidden;*/
-            overflow: auto;
-        }
-        
-        figcaption{
-            display: table-caption; 
-            caption-side: bottom;
-            margin-top: 10px;
-            /*background-color:white;*/
-            text-align: right;
-        }
-        
-        .cell{
-            display:table-cell;
-            vertical-align: middle;
-            text-align: center;
-        }
-        
-        
-        img {
-            /*margin-top: auto;
-            display: table-cell;
-            vertical-align: middle;*/
-            display: table;
-            margin-left: auto;
-            margin-right:auto;
-            height: 500px;
-            width: 500px;
-            border-width: 0em;
-            border-color: black;  
+        img{
+            max-height: 300px;
         }
 
         .big-square{
@@ -686,12 +546,119 @@ aside {
             outline: 99px solid rgba(0,0,0,0.5);
             z-index: 13;
             position: absolute;
-            padding: 5px;
-            font-size: 12pt;
-            text-align: justify;
-            
+            padding: 60px;
+            padding-top: 100px;
         }
-        
+
+        /*lets copy all the period styles here, and mess with them*/
+        .periods {
+            position: static;
+            display: flex;
+            padding: 40px 15px;
+            overflow: scroll;
+            justify-content: start;
+        }
+
+        /*in the time-line, there are titles for each node
+        these are "info"*/
+/*         .info{
+            position: absolute;
+            visibility: hidden;
+            list-style-type: none;
+            text-decoration: none;
+            pointer-events: none;
+            white-space: nowrap;
+        } */
+
+        .period + .info{
+            writing-mode: lr;
+            transform: rotate(-0deg);
+            position: absolute;
+            margin: auto;
+            top: -50px; left: -50px; bottom: 0; right: 0;
+        }
+
+        .project + .info{
+            background-color: white;
+            z-index: 3;
+            font-size: 10pt;
+            margin-top: -25px;
+            margin-left: 0;
+            font-size: 10pt;
+            text-align: left;
+        }
+
+        /*project & period are the time-line nodes... */
+        .project{
+            background-color:lightgrey;
+            width: 25px;  /* Or whatever */
+            height: 25px; /* Or whatever */
+            margin-left: 0;
+            text-align: center;
+            line-height: 100px;
+            list-style-type: none;
+        }
+
+        .period{
+            margin-left: auto;
+            margin-right: auto;
+            top: -60px; 
+            left: 0; 
+            bottom: 0; 
+            right: 0;
+        }
+
+        .time-line.empty-period{
+            height: 1px;
+            width: 80px;
+        }
+
+        .time-line-sub{
+            list-style-type: none;
+            margin: 8px;
+        }
+
+        /*this structures the time-line areas that 
+        fall outsde of a period*/
+        .out-of-period{
+            display: flex;
+            position: relative;
+            width: auto;
+            height: 60px;
+            margin-left: 2px;
+            align-items: center;
+            text-align: center;
+        }
+
+        /*this structures the brackets that 
+        encapsulate certain parts of the time-line*/
+        .period-line{
+            display: flex;
+            align-items: center;
+            position: relative;
+            width: auto;
+            border: 1px solid gold;
+            border-bottom: 0;
+            border-top-right-radius: 0.25rem;
+            border-top-left-radius: 0.25rem;
+            text-align: center;
+            margin: 0;
+            height: 60px;
+        }
+
+        /*this is the line of the time-line*/
+        .time-line{
+            width: 20px;
+            background-color: grey;
+            height: 1px;
+            margin-left: 0;
+        }
+        /*these are the years that punctuate the time-line*/
+        .timeline-year{
+            text-align: center;
+            font-size: 8pt;
+            margin-left: 0; 
+        }
     }
 
   /* Dropdown Button */

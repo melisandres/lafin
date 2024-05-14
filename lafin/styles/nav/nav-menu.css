@@ -1,0 +1,29 @@
+
+/*the menu itself is a collection of:
+logo, buttons, and "menu-items".
+these are displayed in a css grid*/
+.nav-menu{
+    display: grid;
+    grid-template-columns: 160px;
+    margin-right: 60px;
+    grid-template-rows: 50px 30px 100px;
+    grid-template-areas:
+    "logo"
+    "lafinButtons"
+    "menuItems";
+    gap: 0.5rem;
+}
+nav .logo{
+    grid-area: logo;
+    font-size: 40px;
+    text-align: center;
+}
+nav .lafinButtons{
+    grid-area: buttons;
+    display: flex;
+    justify-content: space-between;
+}
+nav .menu-items{
+    grid-area: menuItems;
+    justify-self: center;
+}

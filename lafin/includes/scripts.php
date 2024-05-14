@@ -8,7 +8,7 @@
 session_start();
 $datas = file_get_contents("info.json");
 $datas = json_decode($datas, TRUE);
-$_SESSION[$datas] = $datas;
+$_SESSION['datas'] = $datas;
 
 
 
@@ -46,7 +46,7 @@ function fillArchive($data, $thisPage, $type){
     $archive = array();
     foreach ($data as $value) 
     {
-        if ($value[page]==$thisPage && $value[type]==$type) {
+        if ($value['page']==$thisPage && $value['type']==$type) {
             array_push($archive, $value);
         }
     }
@@ -95,7 +95,7 @@ $currentDate = date("Y-m-d");
 function findCurrent($data, $thisTime){
     $archive = array();
     foreach($data as $value){
-        if ($thisTime >= $value[startDate] && $thisTime <= $value[endDate]){
+        if ($thisTime >= $value['startDate'] && $thisTime <= $value['endDate']){
             array_push($archive, $value); 
         }
     }
@@ -122,7 +122,7 @@ function chooseDisplay($projects, $periods, $json, $page){
         echo "<script> let defaulted = false; </script>";
     }else{
         foreach($json as $value){
-            if($value[type]=="default" && $value[page]== $page){
+            if($value['type']=="default" && $value['page']== $page){
                 $onD = $value;
                 echo "<script> let defaulted = true; </script>";
             }
@@ -147,34 +147,31 @@ $onDisplay = chooseDisplay($currentProjects, $currentPeriods, $datas, $page);
 //call the function from left-aside & right-aside?
 function fillAsides($archive, $onDisplay){
     //this is getting checked to know whether or not to print the year
-    $lastPrintedYear;
+    $lastPrintedYear = null;
     //we will need a bool, to know when to close the period openface rectangle
-    $inPeriod;
+    $inPeriod = false;
     //and a year to check next to the cycling year, also for closing...
-    $lastPeriodEnd;
+    $lastPeriodEnd = null;
     //last type... in case a period has no work in it
-    $lastType;
+    $lastType = null;
+
 
     for($i = 0; $i < count($archive); ++$i){
-
-        //this is the length of the time-line fragments
-        $lineLength = 20;
-
         //isolate start and end years from the full date
-        $startYear = intval($archive[$i][startDate]);
-        $endYear = intval($archive[$i][endDate]);
+        $startYear = intval($archive[$i]['startDate']);
+        $endYear = intval($archive[$i]['endDate']);
 
         //make type more accessible
-        $type = $archive[$i][type];
+        $type = $archive[$i]['type'];
 
         //A three character shortening of the month name
         //replace the "M" with an "F" for a full month name (ie. January)
-        $startMonth = date("M", strtotime($archive[$i][startDate]));
-        $endMonth = date("M", strtotime($archive[$i][endDate]));
+        $startMonth = date("M", strtotime($archive[$i]['startDate']));
+        $endMonth = date("M", strtotime($archive[$i]['endDate']));
 
         //and now to get the days
-        $startDay = date("d", strtotime($archive[$i][startDate]));
-        $endDay = date("d", strtotime($archive[$i][endDate]));
+        $startDay = date("d", strtotime($archive[$i]['startDate']));
+        $endDay = date("d", strtotime($archive[$i]['endDate']));
 
         //with this new archive, check if you have a current period
         //and if his new archive fits into that period
@@ -183,15 +180,15 @@ function fillAsides($archive, $onDisplay){
         //At this time, there will be no overlapping periods. 
         //overlapping periods will need to be named, and made into their own periods.
         //an empty period will have a 4* length timeline
-        if ($archive[$i][startDate] >= $lastPeriodEnd && $inPeriod){
+        if ($archive[$i]['startDate'] >= $lastPeriodEnd && $inPeriod){
             if ($lastType == "period" && $inPeriod ){
-                echo "<div class='time-line' style='height: ".$lineLength * 4 ."px;'></div>";
+                echo "<div class='time-line empty-period'></div>";
               }
            echo "</section>";
            echo "<section class='out-of-period'>";
            //when we skip out of a period, 
             if ($type =="project"){
-                echo "<div class='time-line' style='height: ".$lineLength."px;'></div>";
+                echo "<div class='time-line'></div>";
             }
            $inPeriod = false;
         }
@@ -205,17 +202,20 @@ function fillAsides($archive, $onDisplay){
             }
         }
 
+        //check if we have entered a new period, and might need a little space within
+        if ($lastType == "period" && $inPeriod){
+                echo "<div class='time-line'></div>";
+        }
+
         //check if THIS year is already printed on the time-line, IF NOT PRINT IT
         //I've tried printing start years for periods too, but it's too weird.
         //If printed, they should appear differently, and there should be one for 
         //start and one for end.
         if ($startYear !== $lastPrintedYear && $type == "project"){
             $lastPrintedYear = $startYear;
-            if ($lastType == "period" && $inPeriod){
-                echo "<div class='time-line' style='height: ".$lineLength."px;'></div>";
-            }
+
             echo "<div class='timeline-year'>".$startYear."</div>";
-            echo "<div class='time-line' style='height: ".$lineLength."px;'></div>";
+            echo "<div class='time-line'></div>";
         }
 
         //IF this is a period, OPEN the period border / rectangle / section
@@ -223,9 +223,10 @@ function fillAsides($archive, $onDisplay){
             if ($i !== 0){
             echo "</section>";
             }
+
             echo "<section class='period-line'>";
             $inPeriod = true;
-            $lastPeriodEnd = $archive[$i][endDate];
+            $lastPeriodEnd = $archive[$i]['endDate'];
         }
 
         //create a variable, and set it to p-active if this is the "onDisplay"
@@ -261,27 +262,26 @@ function fillAsides($archive, $onDisplay){
 
         //make sure the title is no longer than 17char
         $max_length = 17;
-        $title = $archive[$i][title];
+        $title = $archive[$i]['title'];
         if ($type == "project" && strlen($title) > $max_length){
             $offset = ($max_length - 3) - strlen($title);
             $title = substr($title, 0, strrpos($title, ' ', $offset)) . '...';
         }
 
         //build this archive's archive-button!
-        echo "<li data-internalid='".$archive[$i][index]."' class='".$type." archive-button ".$activeState."'></li> <li class='info'>".$title."<br>".$when."</li>";
+        echo "<li data-internalid='".$archive[$i]['index']."' class='".$type." archive-button ".$activeState."'></li> <li class='info'>".$title."<br>".$when."</li>";
 
         //place a timeline under this archive button, but not if it's the last!
         //you may be able to get rid of the "project" reference here.
         if ($i !== count($archive)-1 && $type == "project"){
-            echo "<div class='time-line' style='height: ".$lineLength."px;'></div>";
+            echo "<div class='time-line'></div>";
         }
 
         //make sure that if you're at the last archive, but your period extends further,
         //that you close the period section.
         if ($i == count($archive)-1 && $inPeriod){
             if ($lastType = "period" && $inPeriod){
-                $lineLength = 80;
-                echo "<div class='time-line' style='height: ".$lineLength."px;'></div>";
+                echo "<div class='time-line empty-period'></div>";
               }
             echo "</section>";
             $inPeriod = false;
