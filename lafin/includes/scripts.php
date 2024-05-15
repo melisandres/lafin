@@ -260,8 +260,8 @@ function fillAsides($archive, $onDisplay){
             }
         }
 
-        //make sure the title is no longer than 17char
-        $max_length = 17;
+        //make sure the title is no longer than 10char
+        $max_length = 15;
         $title = $archive[$i]['title'];
         if ($type == "project" && strlen($title) > $max_length){
             $offset = ($max_length - 3) - strlen($title);
@@ -269,7 +269,7 @@ function fillAsides($archive, $onDisplay){
         }
 
         //build this archive's archive-button!
-        echo "<li data-internalid='".$archive[$i]['index']."' class='".$type." archive-button ".$activeState."'></li> <li class='info'>".$title."<br>".$when."</li>";
+        echo "<div class='".$type."-info-btn-container'><li data-internalid='".$archive[$i]['index']."' class='".$type." archive-button ".$activeState."'></li> <li class='info'><div class='title'>".$title."</div><div class='date'>".$when."</div></li></div>";
 
         //place a timeline under this archive button, but not if it's the last!
         //you may be able to get rid of the "project" reference here.

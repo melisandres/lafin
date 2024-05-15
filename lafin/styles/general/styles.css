@@ -1,0 +1,64 @@
+html{
+    margin: 0px;
+    padding: 0px;  
+}
+body{
+    display:grid;
+    /*grid-template-columns: 220px 600px 1fr;*/
+    grid-template-columns: 220px 1fr 1fr;
+    grid-template-rows: 135px 1fr 30px;
+    grid-template-areas:
+    "nav nav nav"
+    "left c-image c-text"
+    "bottom bottom bottom";
+    height: 100vh;
+    margin: 0px;
+    padding: 0px;
+    overflow-y: scroll;
+    overflow-x: hidden;
+}
+
+
+/*I want a different look for some inline
+texts. Maybe I need a few versions. Maybe just one*/  
+.different{
+    color: firebrick;
+}  
+    
+@media screen and (max-width: 1000px){  
+    body{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 135px 1fr 140px 30px;
+        grid-template-areas:
+        "nav nav"
+        "c-image c-text"
+        "left left"
+        "bottom bottom";
+        margin: 0px;
+        padding: 0px;
+        overflow-y: scroll;
+        overflow-x: scroll;
+    }
+}
+    
+@media screen and (max-width: 700px){
+
+    body{
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: 135px 1fr 1fr 150px 30px;
+        grid-template-areas:
+        "nav"
+        "c-image" 
+        "c-text"
+        "left"
+        "bottom";
+        margin: 0px;
+        padding: 0px;
+        overflow-y: scroll;
+        overflow-x: hidden;
+    }
+
+}  
+  

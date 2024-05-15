@@ -1,8 +1,14 @@
-/*redoing the css*/
-@import url(styles.css);
+/*general styles*/
+@import url(general/styles.css);
+@import url(general/variables.css);
 
 /*nav*/
 @import url(nav/nav.css);
 @import url(nav/description.css);
 @import url(nav/nav-menu.css);
-@import url(nav/title-area.css);
+
+/*components*/
+@import url(components/center-image.css);
+@import url(components/center-text.css);
+@import url(components/join-us.css);
+@import url(components/time-line.css);
