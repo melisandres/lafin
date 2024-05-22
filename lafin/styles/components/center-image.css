@@ -65,7 +65,7 @@ img {
 
 @media screen and (max-width: 700px){
     .center-image{
-        max-height: 33vh;
+        max-height: 20vh;
     }
     figcaption{
         display: none;

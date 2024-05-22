@@ -47,7 +47,7 @@ texts. Maybe I need a few versions. Maybe just one*/
     body{
         display: grid;
         grid-template-columns: 1fr;
-        grid-template-rows: 135px 1fr 1fr 150px 30px;
+        grid-template-rows: 135px 20vh 1fr 150px 30px;
         grid-template-areas:
         "nav"
         "c-image" 

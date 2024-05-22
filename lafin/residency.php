@@ -55,7 +55,7 @@
 		private spaces, adapting them for visiting artists, hosting both short
 		and long term residencies.
 		
-		Unfortunatly, none of our residencies are available at this time. 
+		Unfortunately, none of our residencies are available at this time. 
 		Find out <a class="join-us-link" href="javascript:;">more</a> about 
 		how to get involved, when and if a space opens up.
 	</p>

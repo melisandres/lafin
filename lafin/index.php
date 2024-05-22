@@ -61,7 +61,7 @@
 		At Lafin, we are curious.
 	</p>
 	<p>
-		We believe truthes are generally humble, 
+		We believe truths are generally humble, 
 		speaking to the small and the specific. However,
 		we also embrace bold claims, larger than life, 
 		made of whole cloth, worlds softened with silk,
@@ -69,9 +69,9 @@
 		jaws of every size.
 	</p>
 	<p>	
-		We support archival excavations of long forgetten Lafin 
+		We support archival excavations of long forgotten Lafin 
 		projects, memories lost in the weeds, events slipped into 
-		the unconscious. We welcome follow artists, researchers, and 
+		the unconscious. We welcome fellow artists, researchers, and 
 		thinkers to join us in rebuilding Lafin's past and future.
 	</p>
 	<p>

@@ -82,7 +82,6 @@ Note: hidden by default */
 
 @media screen and (max-width: 1000px){  
     .c-text{
-        height: 50vh;
-        flex-grow: 1; 
+/*         flex-grow: 1;  */
     }
 }

@@ -18,7 +18,7 @@
 			CURRENT PAGE : FICTION
 		</span>
 	</div>
-	<div class="description">Although we are, at most, almost entirely fictional, we operate under the premise that being fictional isn't much of an excuse for anything, other than (maybe) some flakyness when it comes to showing up at a party.</div>
+	<div class="description">Although we are, at most, almost entirely fictional, we operate under the premise that being fictional isn't much of an excuse for anything, other than (maybe) some flakiness when it comes to showing up at a party.</div>
 </nav>
 <!--- End Navigation -->
 

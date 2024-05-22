@@ -18,7 +18,7 @@
 			CURRENT PAGE : RESEARCH
 		</span>
 	</div>
-	<div class="description">Is fiction a useful tool when it comes to rigourous scientific research? Many would say that it's the enemy of truth. We are of a different view.</div>
+	<div class="description">Is fiction a useful tool when it comes to rigorous scientific research? Many would say that it's the enemy of truth. We are of a different view.</div>
 </nav>
 <!--- End Navigation -->
 
@@ -51,7 +51,7 @@
 		&times;
 	</a>
 	<p>
-		With Lafin's board members primarily comming from backgrounds in fine 
+		With Lafin's board members primarily coming from backgrounds in fine 
 		arts, <i>research</i> at Lafin is a framework that embraces both science
 		and pseudo-science, introspection and observation, invention and 
 		documentation.
