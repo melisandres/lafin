@@ -5,8 +5,7 @@ which is at the foot of the page*/
     color: black;
     grid-area: bottom;
     padding-top: 7px;
-    max-height: 610px;
-    min-height: 25px;
+    height: 23px;
     display: block;
     text-align: center;
     background-color: teal;
@@ -56,7 +55,10 @@ which is at the foot of the page*/
     text-decoration: none;
     position: absolute;
     color: lightseagreen; 
-    transition: 900ms;  
+    transition: 900ms; 
+    background: none;
+    border: none;
+    cursor: pointer; 
 }
 
 .closebtn:hover, .join-us-link:hover{

@@ -52,20 +52,31 @@ nav .title-area{
     width: 25vw;
     min-width: 320px;
     text-align: left;
-    margin-left: -50px;
+    margin-left: -50px; /* in large screens */
 }
 
 nav .description{
     text-align: left;
     color: grey;
     flex-grow: 1;
-    padding-top: 15px;
-    padding-left: 20px;
-    padding-right: 15px;
+    padding-top: var(--smaller-space);
+    padding-left: var(--medium-space);
+    padding-right: var(--small-space);
     border-left: grey;
     border-width: 0px 0px 0px 1px;
     border-style: dashed;
     overflow: scroll;
+
+}
+
+.current-page-with-svg svg{
+    display: none;
+    fill: var(--paper-colour-darker);
+    height: 40px;
+    width: 40px;
+    padding-left: var(--smaller-space);
+    transition: fill 0.5s ease-in-out;
+    padding-bottom: var(--smaller-space);
 }
 
 @media screen and (max-width: 1000px){  
@@ -83,15 +94,73 @@ nav .description{
         }
        
     nav .title-area{
-        font-size: clamp(0.5rem, 2.5vw, 1.1rem); 
+        display: flex;
+        flex-direction: column;
+        font-size: 1.1rem; 
         grid-area: title-area;
         width: auto;
         min-width: auto;
-        margin-left: 20px;
+        margin-left: var(--medium-space);
+        margin-right: var(--medium-space);
+        margin-bottom: var(--smaller-space);
     }
 
     nav .description{
         grid-area: description;
         padding-top: 0;
     }
+}
+
+@media screen and (max-width: 700px){  
+    nav{
+        grid-template-areas:
+        "menu title-area"
+        "menu title-area";
+        gap: var(--medium-space);
+    }
+
+    nav .title-area{
+        font-size: clamp(0.65rem, 4vw, 1.1rem);
+        margin-right: var(--medium-space);
+        margin-left: var(--medium-space);
+    }    
+
+    nav .description{
+        position: absolute;
+        font-size: clamp(0.7rem, 3vw, 1rem);
+        top: 2px;
+        left: 100vw;
+        opacity: 0;
+        box-sizing: content-box;
+        width: calc(100% - ( 135px + var(--small-space)* 2));
+        height: calc(102px - var(--small-space)* 2);
+        padding: var(--small-space);
+        background-color: rgb(14, 14, 14);
+        color: lightgray;
+        transition: all 0.5s ease-in-out;
+    }
+
+    nav .floating-nav-description{
+        opacity: 1;
+        left: 135px;
+        cursor: pointer;
+    }
+
+    /* the arrow to show or hide content */
+    .current-page-with-svg svg{
+        display: block;
+    }
+
+    .current-page-with-svg svg:hover{
+        cursor: pointer;
+        fill: white;
+    }
+
+    .current-page-with-svg{
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: center;
+    }
+
 }

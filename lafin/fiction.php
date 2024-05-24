@@ -14,9 +14,14 @@
 		<span class="lafin">
 			<strong>Liberal Arts Fictional Institute of Narrative</strong>
 		</span>
-		<span class="current-page">
-			CURRENT PAGE : FICTION
-		</span>
+		<div class="current-page-with-svg">
+			<span class="current-page">
+				CURRENT PAGE : FICTION
+			</span>
+			<?php
+				echo file_get_contents('img/icons/info.svg');
+			?>
+		</div>	
 	</div>
 	<div class="description">Although we are, at most, almost entirely fictional, we operate under the premise that being fictional isn't much of an excuse for anything, other than (maybe) some flakiness when it comes to showing up at a party.</div>
 </nav>
@@ -42,15 +47,15 @@
 <!--- End Centre page -->
 
 <!--- Join us Section -->
-<section class="join-us" onclick="openNav()">
+<section class="join-us">
 	<div>join us</div>
 </section>
 
 <section id="greyed-out">
 	<div class="big-square">
-	<a href="javascript:void(0)" class="closebtn" onclick="closeNav()">
+	<button class="closebtn">
 		&times;
-	</a>
+</button>
 	<p>
 		At Lafin, we see the world as a display of constructs, a collection
 		of quasi-impossibilities often held together by blind faith and twine. 
@@ -64,7 +69,7 @@
 		this one.
 
 		We challenge you to join us. Find out 
-		<a class="join-us-link" href="javascript:;">more</a>. 
+		<a class="join-us-link" href="#">more</a>. 
 	</div>
 </section>
 <!--- End Join us Section -->

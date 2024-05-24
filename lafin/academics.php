@@ -14,9 +14,14 @@
 		<span class="lafin">
 			<strong>Liberal Arts Fictional Institute of Narrative</strong>
 		</span>
-		<span class="current-page">
-			CURRENT PAGE : ACADEMICS
-		</span>
+		<div class="current-page-with-svg">
+			<span class="current-page">
+				CURRENT PAGE : ACADEMICS
+			</span>
+			<?php
+				echo file_get_contents('img/icons/info.svg');
+			?>
+		</div>
 	</div>
 	<div class="description">At Lafin, early on, we had to tackle two important questions: <br><li>What's the value of a free education?</li><li>What are the limits of a fictional education?</li>These questions shape our Education Wing.</div>
 </nav>
@@ -47,15 +52,15 @@
 <!--- End Centre page -->
 
 <!--- Join us Section -->
-<section class="join-us" onclick="openNav()">
+<section class="join-us">
 	<div>join us</div>
 </section>
 
 <section id="greyed-out">
 	<div class="big-square">
-		<a href="javascript:void(0)" class="closebtn" onclick="closeNav()">
-		&times;
-		</a>
+		<button class="closebtn">
+			&times;
+		</button>
 		<p>
 			We are not currently admitting new students, or hiring new faculty. 
 			We are, however, always on the lookout for driven and adventurous 
@@ -70,7 +75,7 @@
 		<p>
 			At Lafin, the fictional study of narrative expands into every crevice  
 			of knowledge, reimagining what it means to engage in study. 
-			Find out <a class="join-us-link" href="javascript:;">more</a>.
+			Find out <a class="join-us-link" href="#">more</a>.
 		</p>
 	</div>
 </section>

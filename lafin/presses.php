@@ -14,9 +14,14 @@
 		<span class="lafin">
 			<strong>Liberal Arts Fictional Institute of Narrative</strong>
 		</span>
-		<span class="current-page">
-			CURRENT PAGE : PRESSES
-		</span>
+		<div class="current-page-with-svg">
+			<span class="current-page">
+				CURRENT PAGE : PRESSES
+			</span>
+			<?php
+				echo file_get_contents('img/icons/info.svg');
+			?>
+		</div>
 	</div>
 	<div class="description">What does fiction bring to mind, if not a good book? What about a fictional book?</div>
 </nav>
@@ -41,15 +46,15 @@
 <!--- End Aside Left-->
 
 <!--- Join us Section -->
-<section class="join-us" onclick="openNav()">
+<section class="join-us">
 	<div>join us</div>
 </section>
 
 <section id="greyed-out">
 	<div class="big-square">
-	<a href="javascript:void(0)" class="closebtn" onclick="closeNav()">
+	<button class="closebtn">
 		&times;
-	</a>
+	</button>
 	<p>
 		We publish distortions&#8211fictions self-aware enough to do their own 
 		laundry. Somewhat lifelike, sometimes frail, experiments in being. We
@@ -59,7 +64,7 @@
 	</p>
 	<p>
 		Would your work fit? How real do you expect to be? 
-		Find out <a class="join-us-link" href="javascript:;">more</a>.
+		Find out <a class="join-us-link" href="#">more</a>.
 	</p>
 	</div>
 </section>

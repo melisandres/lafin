@@ -1,8 +1,8 @@
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1" name="viewport">
 <link href="styles/main.css" rel="stylesheet">
-<link href="script.js" rel="script">
-<link href="information.php" rel="script">
+<script src="script.js" defer></script>
+<!-- <link href="information.php" rel="script"> -->
 
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 

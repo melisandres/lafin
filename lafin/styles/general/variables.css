@@ -1,0 +1,19 @@
+
+:root{
+    /* colours */
+    --primary-colour: ;
+    --secondary-colour: ;
+    --tertiary-colour: ;
+    --tertiary-colour-dark: ;
+    --tertiary-colour-light: ; 
+    --accent-colour: ;
+    --paper-colour: rgb(247, 247, 231);
+    --paper-colour-darker: rgb(241, 241, 208);
+
+    /* spacing */
+    --medium-space: 20px; 
+    --small-space: 15px;
+    --smaller-space: 10px;
+
+
+}

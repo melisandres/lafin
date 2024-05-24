@@ -14,14 +14,37 @@
 //   handles: 'n',
 // });
 
+const joinUs = document.querySelector(".join-us");
+const closeButton = document.querySelector('.closebtn');
+const moreInfoNav = document.querySelector('.current-page-with-svg>svg');
+const description = document.querySelector(".description");
 
-function openNav() {
+joinUs.addEventListener('click', openModal);
+closeButton.addEventListener('click', closeModal);
+moreInfoNav.addEventListener('click', toggleNavInfo);
+description.addEventListener('click', toggleNavInfo);
+
+
+
+function toggleNavInfo(){
+  console.log("click");
+  if (description.classList.contains('floating-nav-description')){
+    description.classList.remove('floating-nav-description')
+  }else{
+    description.classList.add('floating-nav-description')
+  }
+}
+
+
+function openModal() {
   document.getElementById("greyed-out").style.height = "100vh";
 }
 
-function closeNav() {
+function closeModal() {
   document.getElementById("greyed-out").style.height = "0vh";
 }
+
+
 
 //the following doesn't work
 

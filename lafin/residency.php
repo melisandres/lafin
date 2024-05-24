@@ -14,9 +14,14 @@
 			<span class="lafin">
 				<strong>Liberal Arts Fictional Institute of Narrative</strong>
 			</span>
-			<span class="current-page">
-				CURRENT PAGE : RESIDENCY
-			</span>
+			<div class="current-page-with-svg">
+				<span class="current-page">
+					CURRENT PAGE : RESIDENCY
+				</span>
+				<?php
+					echo file_get_contents('img/icons/info.svg');
+				?>
+			</div>
 		</div>
 	<div class="description">Various members of our board of directors have taken on the honour of hosting our residency program.</div>
 </nav>
@@ -41,22 +46,22 @@
 <!--- End Aside Left-->
 
 <!--- Join us Section -->
-<section class="join-us" onclick="openNav()">
+<section class="join-us">
 	<div>join us</div>
 </section>
 
 <section id="greyed-out">
 	<div class="big-square">
-	<a href="javascript:void(0)" class="closebtn" onclick="closeNav()">
+	<button class="closebtn">
 		&times;
-	</a>
+</button>
 	<p>
 		Over the years, a few Lafin board members have sought to expand their 
 		private spaces, adapting them for visiting artists, hosting both short
 		and long term residencies.
 		
 		Unfortunately, none of our residencies are available at this time. 
-		Find out <a class="join-us-link" href="javascript:;">more</a> about 
+		Find out <a class="join-us-link" href="#">more</a> about 
 		how to get involved, when and if a space opens up.
 	</p>
 	</div>

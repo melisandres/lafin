@@ -70,4 +70,7 @@ img {
     figcaption{
         display: none;
     }
+    img{
+        aspect-ratio: 1/1;
+    }
 }

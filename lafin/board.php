@@ -14,9 +14,14 @@
 		<span class="lafin">
 			<strong>Liberal Arts Fictional Institute of Narrative</strong>
 		</span>
-		<span class="current-page">
-			CURRENT PAGE : OUR BOARD
-		</span>
+		<div class="current-page-with-svg">
+			<span class="current-page">
+				CURRENT PAGE : OUR BOARD
+			</span>
+			<?php
+				echo file_get_contents('img/icons/info.svg');
+			?>
+		</div>
 	</div>
 	<div class="description">
 		Our Board of Directors is tight knit and loosely woven. 
@@ -53,21 +58,21 @@
 <!--- End Aside Left-->
 
 <!--- Join us Section -->
-<section class="join-us" onclick="openNav()">
+<section class="join-us">
 	<div>join us</div>
 </section>
 
 <section id="greyed-out">
 	<div class="big-square">
-	<a href="javascript:void(0)" class="closebtn" onclick="closeNav()">
+	<button class="closebtn">
 		&times;
-	</a>
+</button>
 	<p>
 		Become someone new. Forget about <i>you</i>, who you believe 
 		yourself to be. Reality is a construct. Think for a moment about 
 		who you could never be, but might like to try being, at times,
 		when the feeling strikes. Join us. 
-		Find out <a class="join-us-link" href="javascript:;">more</a>.
+		Find out <a class="join-us-link" href="#">more</a>.
 	</p>
 	</div>
 </section>

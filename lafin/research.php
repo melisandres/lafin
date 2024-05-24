@@ -14,9 +14,14 @@
 		<span class="lafin">
 			<strong>Liberal Arts Fictional Institute of Narrative</strong>
 		</span>
-		<span class="current-page">
-			CURRENT PAGE : RESEARCH
-		</span>
+		<div class="current-page-with-svg">
+			<span class="current-page">
+				CURRENT PAGE : RESEARCH
+			</span>
+			<?php
+				echo file_get_contents('img/icons/info.svg');
+			?>
+		</div>
 	</div>
 	<div class="description">Is fiction a useful tool when it comes to rigorous scientific research? Many would say that it's the enemy of truth. We are of a different view.</div>
 </nav>
@@ -41,15 +46,15 @@
 <!--- End Aside Left-->
 
 <!--- Join us Section -->
-<section class="join-us" onclick="openNav()">
+<section class="join-us">
 	<div>join us</div>
 </section>
 
 <section id="greyed-out">
 	<div class="big-square">
-	<a href="javascript:void(0)" class="closebtn" onclick="closeNav()">
+	<button class="closebtn">
 		&times;
-	</a>
+</button>
 	<p>
 		With Lafin's board members primarily coming from backgrounds in fine 
 		arts, <i>research</i> at Lafin is a framework that embraces both science

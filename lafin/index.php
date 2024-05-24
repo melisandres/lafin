@@ -14,15 +14,18 @@
 		<span class="lafin">
 			<strong>Liberal Arts Fictional Institute of Narrative</strong>
 		</span>
-		<span class="current-page">
-			CURRENT PAGE : HOME
-		</span>
+		<div class="current-page-with-svg">
+			<span class="current-page">
+				CURRENT PAGE : HOME
+			</span>
+			<?php
+				echo file_get_contents('img/icons/info.svg');
+			?>
 		</div>
-	<div class="description">Lafin is a loosely knit collective of 
-		artists and intellectuals investigating narrative, anti-narrative,
-		 and narrautonomy. 
-		 <br><br><i>*narrautonomy: an autonomous term that redefines 
-		itself through singular narrative musings.</i></div>
+	</div>
+	<div class="description">
+		Lafin is a loosely knit collective of artists and intellectuals investigating narrative, anti-narrative, and narrautonomy. <br><br><i>*narrautonomy: an autonomous term that redefines itself through singular narrative musings.</i>
+	</div>
 </nav>
 <!--- End Navigation -->
 
@@ -45,15 +48,15 @@
 <!--- End Aside Left-->
 
 <!--- Join us Section -->
-<section class="join-us" onclick="openNav()">
+<section class="join-us">
 	<div>join us</div>
 </section>
 
 <section id="greyed-out">
 	<div class="big-square">
-	<a href="javascript:void(0)" class="closebtn" onclick="closeNav()">
+	<button class="closebtn">
 		&times;
-	</a>
+	</button>
 	<p>
 		There are a number of ways to become involved. 
 	</p>
