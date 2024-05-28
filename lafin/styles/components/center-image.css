@@ -64,8 +64,11 @@ img {
 }
 
 @media screen and (max-width: 700px){
+    .c-image{
+        align-items:flex-start;
+    }
     .center-image{
-        max-height: 20vh;
+        max-height: 37vh;
     }
     figcaption{
         display: none;

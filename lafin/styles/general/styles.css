@@ -20,6 +20,9 @@ body{
     padding: 0px;  
 }
 
+.invisible{
+    display: none;
+}
 
 /*I want a different look for some inline
 texts. Maybe I need a few versions. Maybe just one*/  
@@ -47,7 +50,7 @@ texts. Maybe I need a few versions. Maybe just one*/
     body{
         display: grid;
         grid-template-columns: 1fr;
-        grid-template-rows: 100px 20vh 1fr 150px 30px;
+        grid-template-rows: 100px 30vh 1fr 150px 30px;
         grid-template-areas:
         "nav"
         "c-image" 

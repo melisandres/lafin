@@ -5,7 +5,7 @@
     display: flex;
     justify-items: start;
     align-content: center;
-    background-color: rgb(247, 247, 231);
+    background-color: var(--paper-colour);
     padding-left: 40px;
     padding-right:30px;
     padding-top: 40px;
@@ -14,6 +14,10 @@
     position: relative;
     overflow-y: scroll;
     overflow-x: hidden;
+}
+
+.explanation{
+    width: 100%;
 }
 
 /*inside the center text, there are multiple 
@@ -25,6 +29,8 @@ the code is built on W3's tutorial on collapsibles */
 .archive-c-text{
     display: flex;
     flex-direction: row;
+    position: relative;
+    width: 100%;
 }
 
 /* Style the button that is used to open and close 
@@ -43,6 +49,7 @@ the collapsible content/stuff */
     box-shadow: 0px 0px 0px 0px;
     border-color: #ccc;
 }
+
 /* Add a background color to the button 
 if it is clicked on (add the .active class with JS), 
 and when you move the mouse over it (hover) */
@@ -63,25 +70,83 @@ opens the archive info currently being viewed*/
     background-color: rgb(255, 255, 231);
     color: black;
     font-size: 11px;
+    left: 20px;
 }
       
 /* Style the collapsible /stuff. 
 Note: hidden by default */
 .content{
-    padding: 0 18px;
-    top: 200px;
+    /* padding: 0 var(--smaller-space); */
+    top: 60px;
     background-color: transparent;
     position: absolute;
-    /*pointer-events: none;*/
-    /*max-height: 0;
-    transition: max-height 0.2s ease-out;*/
-    left: -100%;
-    width: 80%;
-    /*overflow: hidden;*/
+    left: 120%;
+    width: 100%;
+    /* display: none; */
+}
+
+/* When .content is active, move it into view */
+.archive-info-active + .content {
+    left: 0px; /* Position when active */
+    transition: left 0.7s ease-in-out;
+    display: block;
+}
+.content.content-exiting{
+    left: -120%;
+    transition: left 0.7s ease-in-out;
 }
 
 @media screen and (max-width: 1000px){  
+}
+
+@media screen and (max-width: 700px){  
     .c-text{
-/*         flex-grow: 1;  */
+        padding: 0;
+        background-color: transparent;
+        grid-row-start: span 2;
+        align-content: first baseline;
+        /* margin-top: 20vh; */
+    }
+    
+    .explanation{
+        display: flex;
+        flex-direction: column;
+    }
+
+    .c-text h1 {
+        margin-top: 15vh;
+        background-color: rgba(255, 255, 0, 0.545);
+        padding: var(--mini-space) var(--smaller-space);
+        max-width: fit-content;
+    }
+
+    .c-text h3 {
+        display: inline;
+        background-color: rgba(255, 255, 0, 0.589);
+        padding: var(--mini-space) var(--smaller-space);
+        max-width: fit-content;
+    }
+
+    .c-text .content{
+        top: 24px; /*the height of the tabs*/
+        background-color: var(--paper-colour);
+        width: calc(100% - var(--smaller-space)* 2);
+        padding: var(--smaller-space);
+        left: 100%;
+        min-height: 28.5vh;
+    }
+
+    .content.content-exiting{
+        left: -100%;
+    }
+
+    .archive-info-active, .archive-info-active:hover{
+        font-weight: normal;
+        left: 0px;
+    }
+
+    /* When .content is active, move it into view */
+    .archive-info-active + .content {
+        left: 0px; /* Position when active */
     }
 }

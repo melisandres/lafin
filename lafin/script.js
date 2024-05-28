@@ -20,10 +20,13 @@ const moreInfoNav = document.querySelector('.current-page-with-svg>svg');
 const description = document.querySelector(".description");
 
 joinUs.addEventListener('click', openModal);
+joinUs.addEventListener('touchend', openModal);
 closeButton.addEventListener('click', closeModal);
+closeButton.addEventListener('touchend', closeModal);
 moreInfoNav.addEventListener('click', toggleNavInfo);
+moreInfoNav.addEventListener('touchend', toggleNavInfo);
 description.addEventListener('click', toggleNavInfo);
-
+description.addEventListener('touchend', toggleNavInfo);
 
 
 function toggleNavInfo(){

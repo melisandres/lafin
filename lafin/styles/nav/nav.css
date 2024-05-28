@@ -137,7 +137,7 @@ nav .description{
         padding: var(--small-space);
         background-color: rgb(14, 14, 14);
         color: lightgray;
-        transition: all 0.5s ease-in-out;
+        transition: left 0.5s ease-in-out, opacity 0.5s ease-in-out;
     }
 
     nav .floating-nav-description{
