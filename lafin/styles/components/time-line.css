@@ -291,4 +291,7 @@ encapsulate certain parts of the time-line*/
         height: 50px;
     }
 
+    aside.periods{
+        display: none;
+    }
 }

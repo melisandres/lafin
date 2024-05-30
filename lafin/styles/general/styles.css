@@ -56,15 +56,16 @@ texts. Maybe I need a few versions. Maybe just one*/
     body{
         display: grid;
         grid-template-columns: 1fr;
-        grid-template-rows: 100px 60vh 1fr 150px 30px;
+        grid-template-rows: 100px 1fr 1fr 30px;
         grid-template-areas:
         "nav"
         "c-image" 
         "c-text"
-        "left"
         "bottom";
-        overflow-y: scroll;
-        overflow-x: hidden;
+        overflow: hidden;
+        max-height: 100vh;
+        margin: 0;
+/*         background-color: var(--paper-colour); */
     }
 
     .invisible-on-small-screens{

@@ -17,7 +17,6 @@
 	<div class="content">
 		<p>If you're also in-between things, consider starting a residency program in your spare bedroom. Every space in our lives that is reserved for others has the possibility to expand, and transform everything.</p>
 	</div>
-
 </div>
 
 

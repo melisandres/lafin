@@ -108,6 +108,8 @@ Note: hidden by default */
         background-color: transparent;
         grid-row-start: span 2;
         align-content: first baseline;
+        overflow-y: auto;
+        max-height: 100%;
         /* margin-top: 20vh; */
     }
 
@@ -116,6 +118,25 @@ Note: hidden by default */
         display: flex;
         flex-wrap: wrap;
         align-items: baseline;
+    }
+
+    .collapsible{
+        height: 25px;
+    }
+
+    /* this encapsulates the text area, and allows the sizing under the text in mobile to be correct*/
+    .title-and-text{
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    /* this can now deal with the background of all the sliding texts */
+    .archive-c-text{
+        height: 100%;
+        background: linear-gradient(to bottom, transparent 0% ,transparent 24px ,var(--paper-colour) 24px , var(--paper-colour) 100%);
+        background-position: 20px;
+        margin-bottom: 2px;
     }
 
     /* title */
@@ -143,11 +164,12 @@ Note: hidden by default */
 
     .c-text .content{
         top: 24px; /*the height of the tabs*/
+        /* without the following, a longer text, when scrolled, no longer has a paper colour behind it */
         background-color: var(--paper-colour);
         width: calc(100% - var(--smaller-space)* 2);
         padding: var(--smaller-space);
         left: 100%;
-        min-height: 28.5vh;
+        /* min-height: 28.5vh; */
     }
 
     .content.content-exiting{
