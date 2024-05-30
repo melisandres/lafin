@@ -16,7 +16,7 @@ both image and figcaption */
     flex-direction: column;
     border-width: 0em;
     justify-content: space-between;
-    align-items: stretch;
+/*     align-items: stretch; */
     width: 100%;
 }
 
@@ -29,8 +29,6 @@ figcaption{
 .cell{
     display: block; 
     overflow: hidden;
-/*     object-fit: cover;
-    margin: auto; */
 } 
 
 
@@ -68,7 +66,7 @@ img {
         align-items:flex-start;
     }
     .center-image{
-        max-height: 37vh;
+        max-height: 60vh;
     }
     figcaption{
         display: none;

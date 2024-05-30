@@ -24,17 +24,26 @@ joinUs.addEventListener('touchend', openModal);
 closeButton.addEventListener('click', closeModal);
 closeButton.addEventListener('touchend', closeModal);
 moreInfoNav.addEventListener('click', toggleNavInfo);
-moreInfoNav.addEventListener('touchend', toggleNavInfo);
 description.addEventListener('click', toggleNavInfo);
-description.addEventListener('touchend', toggleNavInfo);
+
+document.addEventListener('DOMContentLoaded', () => {
+  description.classList.add('invisible-on-small-screens')
+});
 
 
 function toggleNavInfo(){
   console.log("click");
   if (description.classList.contains('floating-nav-description')){
     description.classList.remove('floating-nav-description')
+    setTimeout(() => {
+      description.classList.add('invisible-on-small-screens')
+    }, 500);
   }else{
-    description.classList.add('floating-nav-description')
+    description.classList.remove('invisible-on-small-screens')
+    setTimeout(() => {
+      description.classList.add('floating-nav-description')
+    }, 1);
+
   }
 }
 

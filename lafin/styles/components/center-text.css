@@ -97,6 +97,9 @@ Note: hidden by default */
 }
 
 @media screen and (max-width: 1000px){  
+    .content{
+        top: 30px;
+    }
 }
 
 @media screen and (max-width: 700px){  
@@ -107,24 +110,35 @@ Note: hidden by default */
         align-content: first baseline;
         /* margin-top: 20vh; */
     }
-    
-    .explanation{
+
+    /* the title and author section overlaid on the image */
+    .title-and-lead{
         display: flex;
-        flex-direction: column;
+        flex-wrap: wrap;
+        align-items: baseline;
     }
 
+    /* title */
     .c-text h1 {
-        margin-top: 15vh;
-        background-color: rgba(255, 255, 0, 0.545);
+        margin-top: 25vh;
+        background-color: var(--highlight-one);
         padding: var(--mini-space) var(--smaller-space);
         max-width: fit-content;
+        font-size: var(--title-size-mobile);
+        font-family: var(--accent-font);
+        font-weight: 400;
+        margin-bottom: 0;
     }
 
+    /* lead */
     .c-text h3 {
-        display: inline;
-        background-color: rgba(255, 255, 0, 0.589);
+        background-color: var(--highlight-two);
         padding: var(--mini-space) var(--smaller-space);
         max-width: fit-content;
+        font-size: var(--small-font);
+        font-family: var(--secondary-font);
+        margin: 0;
+        margin-bottom: 10px;
     }
 
     .c-text .content{

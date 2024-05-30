@@ -104,16 +104,18 @@ function SetUpArchiveText() {
 <?php 
 /* displayText is called from different places, and therefor, the infos are not always at the same relative address. */
 function displayText($onD){
-        echo "<h1>".$onD['title']."</h1>";
-        echo "<h3>".$onD['lead']."</h3>";
-        if (file_exists('../infos/'.$onD['infos'].'.php')) {
-                include '../infos/'.$onD['infos'].'.php';
-                echo '<script>SetUpArchiveText();</script>';
-        };
-        if (file_exists('infos/'.$onD['infos'].'.php')){
-                include 'infos/'.$onD['infos'].'.php';
-                echo '<script>SetUpArchiveText();</script>';
-        }; 
+        echo "<div class='title-and-lead'>";
+                echo "<h1>".$onD['title']."</h1>";
+                echo "<h3>".$onD['lead']."</h3>";
+                if (file_exists('../infos/'.$onD['infos'].'.php')) {
+                        include '../infos/'.$onD['infos'].'.php';
+                        echo '<script>SetUpArchiveText();</script>';
+                };
+                if (file_exists('infos/'.$onD['infos'].'.php')){
+                        include 'infos/'.$onD['infos'].'.php';
+                        echo '<script>SetUpArchiveText();</script>';
+                }; 
+        echo "</div>";
 }
 
 displayText($onDisplay);

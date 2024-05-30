@@ -161,7 +161,7 @@ encapsulate certain parts of the time-line*/
     margin-left: 25px;
 }
 
-@media screen and (max-width: 1000px){  
+@media screen and (max-width: 1000px) and (min-width: 700px){  
     /*lets copy all the period styles here, and mess with them*/
     .periods {
         position: static;
@@ -280,4 +280,15 @@ encapsulate certain parts of the time-line*/
         font-size: 8pt;
         margin-left: 0; 
     }
+}
+
+@media screen and (max-width: 700px){ 
+    .info{
+        visibility: visible;
+    }
+
+    .time-line{
+        height: 50px;
+    }
+
 }

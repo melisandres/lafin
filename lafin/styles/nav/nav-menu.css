@@ -54,8 +54,12 @@ nav .menu-items{
 
 /* Links inside the dropdown */
 .dropdown-content a {
-    color: grey;
+    color: black;
     padding-bottom: 9px;
+    background-color: lightgrey;
+    width: 100%;
+    text-align: left;
+    z-index: -1;
 }
 
 .secret{
@@ -77,7 +81,7 @@ nav .menu-items{
 
 /* Change color of dropdown links on hover */
 .dropdown-content a:hover {
-color: black;
+    color: white;
 }
 
 /* Show the dropdown menu on hover */
@@ -145,4 +149,18 @@ button when the dropdown content is shown */
     .dropdown-content a{
         font-size: 14px;
     }
+}
+
+@media screen and (min-width: 1000px){  
+
+    .dropdown-content a {
+        color: grey;
+        background-color: transparent;
+        text-align: left;
+    }
+
+    .dropdown-content a:hover {
+        color: black;
+    }
+    
 }
