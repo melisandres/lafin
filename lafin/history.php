@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Liberal Arts Fictional Institute of Narrative: HOME</title>
+<title>Liberal Arts Fictional Institute of Narrative: HISTORY</title>
 	<?php include 'includes/head.php'; ?>
 </head>
 

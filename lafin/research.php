@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Liberal Arts Fictional Institute of Narrative: HOME</title>
+<title>Liberal Arts Fictional Institute of Narrative: RESEARCH</title>
 	<?php include 'includes/head.php'; ?>
 </head>
 
@@ -29,12 +29,12 @@
 
 <!--- Centre page -->
 <section class="c-image" id="c-image">
-	<?php $page ='research'; include 'includes/c-image.php'; ?>
+	<?php /* $page ='research'; */ include 'includes/c-image.php'; ?>
 </section>
 
 <section class="c-text">
 	<article class="explanation" id="c-text">
-		<?php $page ='research'; include 'includes/c-text.php'; ?>
+		<?php /* $page ='research'; */ include 'includes/c-text.php'; ?>
 	</article>
 </section>
 <!--- End Centre page -->
