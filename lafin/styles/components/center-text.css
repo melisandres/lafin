@@ -41,11 +41,11 @@ the collapsible content/stuff */
     cursor: crosshair;
     padding: 4px;
     text-align: center;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: bolder;
     border-top-left-radius: 30%;
     border-style: solid;
-    border-width: 1px, 1px, 1px, 1px;
+    border-width: 1px 1px 1px 1px;
     box-shadow: 0px 0px 0px 0px;
     border-color: #ccc;
 }
@@ -57,7 +57,6 @@ and when you move the mouse over it (hover) */
     background-color: white;
     color: #444;
     font-weight: bolder;
-    font-size: 11px;
 }
 .collapsible:focus {
     outline: 0;
@@ -69,7 +68,6 @@ opens the archive info currently being viewed*/
     font-weight: bolder;
     background-color: rgb(255, 255, 231);
     color: black;
-    font-size: 11px;
     left: 20px;
 }
       
@@ -122,6 +120,7 @@ Note: hidden by default */
 
     .collapsible{
         height: 25px;
+        font-size: 11px;
     }
 
     /* this encapsulates the text area, and allows the sizing under the text in mobile to be correct*/
@@ -129,6 +128,7 @@ Note: hidden by default */
         display: flex;
         flex-direction: column;
         height: 100%;
+        margin-top: 35%;
     }
 
     /* this can now deal with the background of all the sliding texts */
@@ -141,7 +141,6 @@ Note: hidden by default */
 
     /* title */
     .c-text h1 {
-        margin-top: 25vh;
         background-color: var(--highlight-one);
         padding: var(--mini-space) var(--smaller-space);
         max-width: fit-content;

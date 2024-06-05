@@ -26,9 +26,7 @@ body{
     display: none;
 }
 
-.invisible-on-small-screens{
-    display: block;
-}
+
 
 /*I want a different look for some inline
 texts. Maybe I need a few versions. Maybe just one*/  
@@ -56,7 +54,7 @@ texts. Maybe I need a few versions. Maybe just one*/
     body{
         display: grid;
         grid-template-columns: 1fr;
-        grid-template-rows: 100px 1fr 1fr 30px;
+        grid-template-rows: 100px 2fr 1fr 30px;
         grid-template-areas:
         "nav"
         "c-image" 
@@ -65,11 +63,21 @@ texts. Maybe I need a few versions. Maybe just one*/
         overflow: hidden;
         max-height: 100vh;
         margin: 0;
-/*         background-color: var(--paper-colour); */
     }
 
     .invisible-on-small-screens{
-        display: none;
+        display: none !important;
+    }
+
+    .transparent{
+        background-color: rgba(0, 0, 0, 0);
+        transition: background-color 700ms ease-in-out;
+    }
+    
+    .off-to-the-right{
+        transform: translate(100%, 0%);
+        transition: transform 700ms ease-in-out;
+
     }
 }
   

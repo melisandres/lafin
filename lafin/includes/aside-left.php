@@ -1,4 +1,5 @@
 <?php 
+//fillAsides is in scripts.php
 fillAsides($allArchives, $onDisplay);
 ?>
 
@@ -27,12 +28,10 @@ fillAsides($allArchives, $onDisplay);
 //contemporary to the one selected. 
 $(document).ready(function(){
     $(".archive-button").on('click', function(){
-        var actives = document.querySelectorAll(".archive-button");
-        console.log(actives);
+        var actives = document.querySelectorAll(".archive-button")
         for (var i = 0, len = actives.length; i < len; i++) {
             if (actives[i].classList.contains("p-active")) {
                 actives[i].classList.remove("p-active");
-                console.log(actives[i]);
                 }
         }
         this.classList.add("p-active");
@@ -49,7 +48,7 @@ $(document).ready(function(){
                 $("#c-image").html(data);
             },
             error: function(XMLHttpRequest, textStatus, errorThrown) {
-     alert("some error");
+     alert("we are not able to show that image");
   }
         });
 
@@ -63,7 +62,10 @@ $(document).ready(function(){
             },
             success: function(data, status) { 
                 $("#c-text").html(data);
-            }
+            },
+            error: function(XMLHttpRequest, textStatus, errorThrown) {
+     alert("we are not able to show that archive");
+  }
         });
 
     });   

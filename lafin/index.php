@@ -23,8 +23,8 @@
 			?>
 		</div>
 	</div>
-	<div class="description">
-		Lafin is a loosely knit collective of artists and intellectuals investigating narrative, anti-narrative, and narrautonomy. <br><br><i>*narrautonomy: an autonomous term that redefines itself through singular narrative musings.</i>
+	<div class="description invisible-on-small-screens">
+		Lafin is a loosely knit collective of artists and intellectuals investigating narrative, anti-narrative, and narrautonomy. <br><i>*narrautonomy: an autonomous term that redefines itself through singular narrative musings.</i>
 	</div>
 </nav>
 <!--- End Navigation -->
@@ -42,7 +42,7 @@
 <!--- End Centre page -->
 
 <!--- Aside Left-->
-<aside class="periods">
+<aside class="periods invisible-on-small-screens">
 	<?php include 'includes/aside-left.php'; ?>
 </aside>
 <!--- End Aside Left-->

@@ -44,17 +44,27 @@
 <!--- End Centre page -->
 
 <!--- Aside Left-->
-<aside class="periods">
-	<?php include 'includes/aside-left.php'; ?>
-	<br><br>
-	<h3 class="time-line-sub">Board of Directors:</h3>
-	<li class="time-line-sub"><a data-internalid="28" class="archive-button bod">Vaughn Knee</a></li>
-	<li class="time-line-sub"><a data-internalid="29" class="archive-button bod">Frank Mayfield</a></li>
-	<li class="time-line-sub"><a data-internalid="30" class="archive-button bod">Mélisandre Schofield</a></li>
-	<li class="time-line-sub"><a data-internalid="31" class="archive-button bod">Stacey Ruggenbaum</a></li>
-	<li class="time-line-sub"><a data-internalid="32" class="archive-button bod">Melancholy Starfield</a></li>
-	<li class="time-line-sub"><a data-internalid="33" class="archive-button bod">C.A. Swintak</a></li>
+<button class='open timeline-toggle'>
+<?php echo file_get_contents('img/icons/timeline.svg'); ?>
+</button>
+<aside class="periods transparent invisible-on-small-screens">
+	<div class="aside-container off-to-the-right">
+		<h3 class="time-line-sub">Board of Directors:</h3>
+		<ul>
+		<li class="time-line-sub"><a data-internalid="28" class="archive-button bod">Vaughn Knee</a></li>
+		<li class="time-line-sub"><a data-internalid="29" class="archive-button bod">Frank Mayfield</a></li>
+		<li class="time-line-sub"><a data-internalid="30" class="archive-button bod">Mélisandre Schofield</a></li>
+		<li class="time-line-sub"><a data-internalid="31" class="archive-button bod">Stacey Ruggenbaum</a></li>
+		<li class="time-line-sub"><a data-internalid="32" class="archive-button bod">Melancholy Starfield</a></li>
+		<li class="time-line-sub"><a data-internalid="33" class="archive-button bod">C.A. Swintak</a></li>
+		</ul>
+	<div>
+	<!-- not ideal. aside-left.php builds the timeline dynamically, and also fetches the content when there's a click. so the part that builds the time-line needs to be hidden, while the code still needs to be called from here -->
+	<div class="invisible">
+		<?php include 'includes/aside-left.php'; ?>
+	</div>
 </aside>
+
 <!--- End Aside Left-->
 
 <!--- Join us Section -->

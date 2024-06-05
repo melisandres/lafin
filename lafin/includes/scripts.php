@@ -112,7 +112,7 @@ $currentPeriods = findCurrent($pagePeriods, $currentDate);
     //No current projects, check current periods. (if yes, *for now* display currentPeriods[0])
     //No current periods, put in a fallback... wherein the json "type" is set to default
 function chooseDisplay($projects, $periods, $json, $page){
-    $onDisplay;
+    $onD = "";
     if(count($projects) > 0) {
         $onD = $projects[0];
         echo "<script> let defaulted = false; </script>";
@@ -146,6 +146,15 @@ $onDisplay = chooseDisplay($currentProjects, $currentPeriods, $datas, $page);
 //populate the aside (it used to be two asides)
 //call the function from left-aside & right-aside?
 function fillAsides($archive, $onDisplay){
+
+    //echo out an encapsulating div, for proper display
+    echo "<div class='aside-container off-to-the-right'>";
+                //create a small area that will hold stuff related to but not the timeline
+    echo    "<div class='timeline-intro'>
+                <label>our eras</label>
+                <label>our projects</label>
+            </div>";
+
     //this is getting checked to know whether or not to print the year
     $lastPrintedYear = null;
     //we will need a bool, to know when to close the period openface rectangle
@@ -235,7 +244,7 @@ function fillAsides($archive, $onDisplay){
             $activeState = "p-active";
         }
         //do a few comparisons to figure out how to reference the dates
-        $when;
+        $when = "";
         if ($startYear !== $endYear){
            $when = $startYear."/".$endYear;
         }
@@ -290,6 +299,8 @@ function fillAsides($archive, $onDisplay){
         //reset $lastType
         $lastType = $type;
     }
+    //end by echoing out an encapsulating div, for proper display
+    echo "</div>";
 }
 
 
@@ -307,6 +318,7 @@ function onIconClick($thisArchive) {
     displayText($thisArchive);
     displayImage($thisArchive);
 }
+//I'm suspicious... I think onIconClick isn't called anywhere... 
 
 
 

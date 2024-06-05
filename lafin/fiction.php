@@ -23,7 +23,8 @@
 			?>
 		</div>	
 	</div>
-	<div class="description">Although we are, at most, almost entirely fictional, we operate under the premise that being fictional isn't much of an excuse for anything, other than (maybe) some flakiness when it comes to showing up at a party.</div>
+<!-- technically "invisible-on-small-screens" is being added dynamically to class description in js... but it's not working on this page, so I've hard-coded it-->
+	<div class="description  invisible-on-small-screens">Although we are, at most, almost entirely fictional, we operate under the premise that being fictional isn't much of an excuse for anything, other than (maybe) some flakiness when it comes to showing up at a party.</div>
 </nav>
 <!--- End Navigation -->
 
@@ -40,7 +41,6 @@
 
 <!--- Aside Left-->
 <aside class="left">
-
 </aside>
 <!--- End Aside Left-->
 

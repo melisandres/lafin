@@ -40,7 +40,10 @@
 <!--- End Centre page -->
 
 <!--- Aside Left-->
-<aside class="periods">
+<button class='open timeline-toggle'>
+<?php echo file_get_contents('img/icons/timeline.svg'); ?>
+</button>
+<aside class="periods transparent invisible-on-small-screens">
 		<?php include 'includes/aside-left.php'; ?>
 </aside>
 <!--- End Aside Left-->
@@ -68,6 +71,7 @@
 </section>
 <!--- End Join us Section -->
 <footer>
+	
 </footer>
 
 </body>

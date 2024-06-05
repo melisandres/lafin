@@ -40,7 +40,10 @@
 <!--- End Centre page -->
 
 <!--- Aside Left-->
-<aside class="periods">
+<button class='open timeline-toggle'>
+<?php echo file_get_contents('img/icons/timeline.svg'); ?>
+</button>
+<aside class="periods transparent invisible-on-small-screens">
 	<?php include 'includes/aside-left.php'; ?>
 </aside>
 <!--- End Aside Left-->
@@ -54,7 +57,7 @@
 	<div class="big-square">
 	<button class="closebtn">
 		&times;
-</button>
+	</button>
 	<p>
 		Our gallery, not as much of a space as a shifting notion of space.
 		Our exhibitions are rare, and hard-to-find. Our artists embrace this 

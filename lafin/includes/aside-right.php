@@ -29,7 +29,6 @@ fillAsides($pageProjects, $type, $onDisplay);
 $(document).ready(function(){
     $(".archive-button").on('click', function(){
         var actives = document.querySelectorAll(".archive-button");
-        console.log(actives);
         for (var i = 0, len = actives.length; i < len; i++) {
             if (actives[i].classList.contains("p-active")) {
                 actives[i].classList.remove("p-active");

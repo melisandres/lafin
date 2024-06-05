@@ -9,6 +9,7 @@
     --accent-colour: ;
     --paper-colour: rgb(247, 247, 231);
     --paper-colour-darker: rgb(241, 241, 208);
+    --paper-colour-lighter: rgb(255 255 210);
     --highlight-one:  rgba(255, 255, 0, 0.545);
     --highlight-two:  rgba(255, 255, 172, 0.589);
 

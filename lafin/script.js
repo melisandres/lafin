@@ -14,25 +14,53 @@
 //   handles: 'n',
 // });
 
+/* ELEMENTS FOR MODALS */
+/* join us */
 const joinUs = document.querySelector(".join-us");
 const closeButton = document.querySelector('.closebtn');
-const moreInfoNav = document.querySelector('.current-page-with-svg>svg');
-const description = document.querySelector(".description");
 
+/* description in mobile */
+const description = document.querySelector(".description");
+const moreInfoNav = document.querySelector('.current-page-with-svg>svg');
+
+
+/* timeline in mobile */
+const timeline = document.querySelector(".aside-container");
+const timelineWithBackground = document.querySelector("aside.periods");
+const timelineToggle = document.querySelector('.timeline-toggle');
+const toggleButton = document.querySelector('.timeline-toggle');
+
+
+
+/* EVENT LISTENERS */
+/* join us */
 joinUs.addEventListener('click', openModal);
 joinUs.addEventListener('touchend', openModal);
 closeButton.addEventListener('click', closeModal);
 closeButton.addEventListener('touchend', closeModal);
+
+/* top description */
 moreInfoNav.addEventListener('click', toggleNavInfo);
 description.addEventListener('click', toggleNavInfo);
 
+/* timeline */
+timelineToggle.addEventListener('click', toggleTimeline);
+timelineWithBackground.addEventListener('click', (event) => {
+  if (event.target === timelineWithBackground) { 
+    toggleTimeline();
+  }
+});
+
+/* I didn't want to hard code this in, because I didn't want to go to 
+each php/html document one by one. But I probably should eventually, since 
+this is how they all need to be initialized every time */
 document.addEventListener('DOMContentLoaded', () => {
   description.classList.add('invisible-on-small-screens')
 });
 
 
+/* toggle the visibility of the top description in the nav, in mobile */
 function toggleNavInfo(){
-  console.log("click");
   if (description.classList.contains('floating-nav-description')){
     description.classList.remove('floating-nav-description')
     setTimeout(() => {
@@ -43,11 +71,10 @@ function toggleNavInfo(){
     setTimeout(() => {
       description.classList.add('floating-nav-description')
     }, 1);
-
   }
 }
 
-
+/* open and close the join us modal */
 function openModal() {
   document.getElementById("greyed-out").style.height = "100vh";
 }
@@ -55,6 +82,41 @@ function openModal() {
 function closeModal() {
   document.getElementById("greyed-out").style.height = "0vh";
 }
+
+/* open and close the timeline in mobile */
+function toggleTimeline(){
+  /* if the timeline is not visible (opening) */
+  if( timelineWithBackground.classList.contains("invisible-on-small-screens")){
+    timelineToggle.classList.remove("open");
+    timelineToggle.classList.add("close");
+    timelineWithBackground.classList.remove("invisible-on-small-screens");
+    setTimeout(() => { 
+      timelineWithBackground.classList.remove("transparent");
+      timeline.classList.remove("off-to-the-right");
+    }, 1)
+    /* if the timeline is visible (closing) */
+  }else{
+    timelineToggle.classList.remove("close");
+    timelineToggle.classList.add("open");
+    timelineWithBackground.classList.add("transparent");
+    timeline.classList.add("off-to-the-right");
+    setTimeout(() => { 
+      timelineWithBackground.classList.add("invisible-on-small-screens");
+    }, 700)
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

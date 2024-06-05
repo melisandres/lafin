@@ -1,3 +1,17 @@
+.timeline-intro{
+    display: flex;
+    flex-direction: row;
+/*     width: 100%; */
+    justify-content: space-around;
+    margin-bottom: 60px;
+    font-weight: 600;
+}
+
+.timeline-toggle{
+    display: none;
+}
+
+
 /*in the time-line, there are titles for each node
 these are "info"*/
 .info{
@@ -19,7 +33,7 @@ these are "info"*/
     text-align: center;
 }
 .project + .info{
-    background-color: white;
+/*     background-color: white; */
     z-index: 3;
     font-size: 10pt;
     margin-top: -25px;
@@ -72,6 +86,7 @@ It should probably be renamed... */
 .p-active:not(.bod){
     background-color: firebrick;
 }
+
 /*some links are not on a timeline. I want these to look different*/
 .p-active.bod{
     background-color: yellow;
@@ -80,7 +95,7 @@ It should probably be renamed... */
 .p-active.top-desc-link{
     color: firebrick;
     background-color: transparent;
-
+    padding:0;
 }
 
 .top-desc-link{
@@ -116,8 +131,6 @@ pressed and hovered*/
     visibility: visible;
 }
 
-
-
 /*this structures the time-line areas that 
 fall outsde of a period*/
 .out-of-period{
@@ -134,7 +147,6 @@ encapsulate certain parts of the time-line*/
     position: relative;
     margin-left: 50px;
     height: auto;
-/*     min-height: 80px; */
     width: 50px;
     border: 1px solid gold;
     border-right: 0;
@@ -161,11 +173,34 @@ encapsulate certain parts of the time-line*/
     margin-left: 25px;
 }
 
+button.open.timeline{
+    display: none;
+}
+
+button.close.timeline{
+    display: none;
+}
+
 @media screen and (max-width: 1000px) and (min-width: 700px){  
+    .timeline-intro{
+        flex-direction: column;
+        height: auto;
+        margin-bottom: 0;
+        justify-content: space-between;
+    }
+    .timeline-intro > label{
+        width: 100px;
+        margin-right: 50px;
+    }
+
     /*lets copy all the period styles here, and mess with them*/
-    .periods {
+    .periods{
+        padding:  0;
+    }
+    .periods>div {
         position: static;
         display: flex;
+        flex-direction: row;
         padding: 60px 15px 15px 15px;
         overflow: scroll;
         justify-content: start;
@@ -202,7 +237,7 @@ encapsulate certain parts of the time-line*/
 
     .project + .info{
         background-color: white;
-        z-index: 3;
+        z-index: 0;
         font-size: 6px;
         margin-top: 30px;
         margin-left: 0;
@@ -283,6 +318,35 @@ encapsulate certain parts of the time-line*/
 }
 
 @media screen and (max-width: 700px){ 
+    .timeline-intro{
+        margin-top: -100px;
+        margin-bottom: 60px;
+    }
+
+    .periods{
+        position: fixed;
+        bottom: 30px;
+        width: 100vw;
+        height: calc(100vh - 30px);
+        padding: 0;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        padding-right: 100px;
+        background-color: rgba(0, 0, 0, 0.7);
+        transition: transform 700ms ease-in-out;
+    }
+
+    .aside-container{
+        background-image: linear-gradient(90deg, var(--paper-colour-lighter) 0%, var(--paper-colour-lighter) 108px, white 50px, white 100%);
+        min-width: 200px;
+        overflow: scroll;
+        padding: 50vh 20px;
+        max-height: 100vh;
+        transition: transform 700ms ease-in-out;
+    }
+
     .info{
         visibility: visible;
     }
@@ -291,7 +355,30 @@ encapsulate certain parts of the time-line*/
         height: 50px;
     }
 
-    aside.periods{
-        display: none;
+    /* the time-line button */
+    button.timeline-toggle{
+        display: block;
+        position: fixed;
+        top: 120px; 
+        right: 0;
+        padding: 15px;
+        z-index: 11;
+        cursor: pointer;
+        background-color: rgb(32, 28, 28);
+        border-top-left-radius: 50%;
+        border-bottom-left-radius: 50%;
+        fill: var(--paper-colour-lighter);
+        text-align: center;
+        border: none;
+        transition: transform 700ms; /* (Optional: separate animation) */
+    }
+
+    button.timeline-toggle.open>svg{
+        transition:transform 700ms ease-in-out;
+    }
+
+    button.timeline-toggle.close>svg{
+        transform: rotate(180deg);
+        transition: transform 700ms ease-in-out;
     }
 }
