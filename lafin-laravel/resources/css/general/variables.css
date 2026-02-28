@@ -1,0 +1,35 @@
+:root {
+    /* colours */
+    --primary-colour: ;
+    --secondary-colour: ;
+    --tertiary-colour: ;
+    --tertiary-colour-dark: ;
+    --tertiary-colour-light: ;
+    --accent-colour: ;
+    --nav-colour: var(--paper-colour-lighter);
+    --paper-colour: rgb(247, 247, 231);
+    --paper-colour-darker: rgb(241, 241, 208);
+    --paper-colour-lighter: rgb(255, 255, 210);
+    --highlight-one: rgba(255, 255, 0, 0.545);
+    --highlight-two: rgba(255, 255, 172, 0.589);
+
+    /* spacing */
+    --medium-space: 20px;
+    --small-space: 15px;
+    --smaller-space: 10px;
+    --mini-space: 6px;
+
+    /* font families */
+    --primary-font: "Raleway", sans-serif;
+    --secondary-font: "Comfortaa", sans-serif;
+    --mono-font: "Inconsolata", monospace;
+    --accent-font: "Raleway Dots", sans-serif;
+
+    /* font sizes clamped */
+    --medium-font: 1.2rem;
+    --small-font: 0.9rem;
+    --smaller-font: 0.8rem;
+    --mini-font: 0.5rem;
+    --variable-top-lafin: clamp(0.65rem, 3.3vw, 1.6rem);
+    --title-size-mobile: clamp(1.5rem, 10vw, 1.8rem);
+}

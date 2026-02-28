@@ -1,0 +1,124 @@
+/* Base and layout – ported from legacy general/styles.css */
+
+html {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--primary-font);
+    font-weight: 300;
+}
+
+body {
+    height: 100vh;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+/* Archive (timeline) pages: three-area grid (left timeline, c-image, c-text) */
+body.archive {
+    display: grid;
+    grid-template-columns: 220px 1fr 1fr;
+    grid-template-rows: 135px 1fr 30px;
+    grid-template-areas:
+        "nav nav nav"
+        "left c-image c-text"
+        "bottom bottom bottom";
+}
+
+/*
+ * Memory (and other single-content) pages: same grid idea — nav row, content row, bottom row.
+ * Content row has one named area "main" (instead of archive’s left | c-image | c-text).
+ * Only the element with grid-area: main goes in the content row; nothing else should use "main".
+ * gap: 0 so nav, main, and bottom sit flush.
+ */
+body.memory {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 135px 1fr 30px;
+    grid-template-areas:
+        "nav"
+        "main"
+        "bottom";
+    gap: 0em;
+}
+
+.invisible {
+    display: none;
+}
+
+.different {
+    color: firebrick;
+}
+
+@media screen and (max-width: 1000px) {
+    body.archive {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 100px 1fr 140px 30px;
+        grid-template-areas:
+            "nav nav"
+            "c-image c-text"
+            "left left"
+            "bottom bottom";
+        overflow-y: scroll;
+        overflow-x: scroll;
+        gap: 2em;
+    }
+
+    body.memory {
+        grid-template-rows: 100px 1fr 30px;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    body.archive {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: 100px 2fr 1fr 30px;
+        grid-template-areas:
+            "nav"
+            "c-image"
+            "c-text"
+            "bottom";
+        overflow: hidden;
+        min-height: 100vh;
+        gap:0em;
+        margin: 0;
+    }
+
+    body.memory {
+        grid-template-rows: 100px 1fr 30px;
+        grid-template-areas:
+            "nav"
+            "main"
+            "bottom";
+    }
+
+    .invisible-on-small-screens {
+        display: none !important;
+    }
+
+    .transparent {
+        background-color: rgba(0, 0, 0, 0);
+        transition: background-color 700ms ease-in-out;
+    }
+
+    .off-to-the-right {
+        transform: translate(100%, 0%);
+        transition: transform 700ms ease-in-out;
+    }
+}
+
+/* Fade out/in when switching timeline archives (JS toggles .archive-content-updating). */
+body.archive .c-image,
+body.archive .c-text {
+    transition: opacity 0.25s ease;
+}
+
+body.archive.archive-content-updating .c-image,
+body.archive.archive-content-updating .c-text {
+    opacity: 0;
+    pointer-events: none;
+}

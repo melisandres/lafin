@@ -43,7 +43,7 @@
 
 <!--- Aside Left-->
 <aside class="periods invisible-on-small-screens">
-	<?php include 'includes/aside-left.php'; ?>
+	<?php /* include 'includes/aside-left.php'; */ ?>
 </aside>
 <!--- End Aside Left-->
 

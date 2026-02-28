@@ -1,0 +1,87 @@
+/* Sitemap: page layout, wrapper, SVG, overlay grid */
+
+/* Sitemap page: override default body grid so .lafin-sitemap can size by aspect-ratio */
+body.sitemap-page {
+    display: block;
+    margin: 15px;
+    padding: 0;
+}
+
+/* Match SVG viewBox aspect ratio so container height = SVG content height (no letterboxing); grid then matches SVG. */
+/* viewBox "0 0 890.29517 701.36475" → ratio width/height */
+.lafin-sitemap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 890.29517 / 701.36475;
+}
+
+.lafin-sitemap svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    /* Inline SVG: preserveAspectRatio on <svg> (xMidYMin meet) aligns content to top. */
+}
+
+/* 2×2 grid overlay: same size as container (and thus same as SVG) */
+.lafin-sitemap-grid {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    pointer-events: none; /* clicks pass through to SVG; set auto on __cell to capture */
+}
+
+.lafin-sitemap-grid__cell {
+    /* border: 1px solid rgba(0, 0, 0, 0.2); */
+    min-height: 0;
+    min-width: 0;
+}
+
+.lafin-sitemap-grid__cell .info-box {
+    padding: 1.5em 3em 1.5em 1.5em;
+    font-family: var(--primary-font);
+    font-size: 1.2rem;
+}
+
+/* Title centered with lines on both sides (line | title | line).
+   Other options: (1) Full-width line div behind + title with solid background masking the middle.
+   (2) Gradient div (e.g. white–black–white) with a gap; less flexible. (3) fieldset/legend (semantic misuse).
+   This approach: flex + ::before/::after as the lines; no z-index, no extra divs, responsive. */
+.info-box-title-wrap {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5em;
+}
+.info-box-title-wrap::before,
+.info-box-title-wrap::after {
+    content: '';
+    flex: 1;
+    border-top: 1px solid currentColor;
+}
+/* Hide lines when title is empty (e.g. before first hover) */
+.info-box-title-wrap:has(.info-box-title:empty)::before,
+.info-box-title-wrap:has(.info-box-title:empty)::after {
+    display: none;
+    flex: none;
+}
+.info-box-title-wrap .info-box-title {
+    padding: 0 0.75em;
+    text-transform: uppercase;
+    font-size: 1.5rem;
+}
+/* Sitemap SVG: when the hitbox is hovered, transform its parent .node (the whole group). */
+
+/* Paths have inline style="stroke:#000000" in the SVG, so we need !important to override */
+.node:hover .art path {
+    stroke-width: 2px !important;
+    transition: stroke-width 0.5s ease-out;
+}
+
+.node:hover {
+    cursor: pointer;
+}
+
+.node {
+    transition: stroke-width 0.5s ease-out;
+}

@@ -1,0 +1,171 @@
+/*nav includes everythng on the top of the screen:
+the menu, a current page text, and a page description. The menu itself is managed via another CSS file, as it has it's own logic */
+nav{
+    grid-area: nav;
+    height: 135px;
+    margin-top: 2px;/*keeps top dotted-line visible*/
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: left;
+    align-content: flex-start;
+    background-color: var(--nav-colour);
+    border-color: grey;
+    border-style: dashed;
+    border-width: 1px;
+    border-left: none;
+    border-right:none;
+    z-index: 2; /* above main content so dropdown appears on top (e.g. memory viz) */
+}
+
+/*these make sure that the a and ul elements
+inside nav are properly styled 
+HOWEVER, they affect all elements of the menu
+these styles need to be cleaned up, so that 
+it's clear what style is responsible for what*/
+nav ul{
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+  }
+
+nav a{
+    display: inline-block;
+    color: #000;
+    text-align: center;
+    padding: 10px 10px;
+    text-decoration: none;
+}
+
+nav .lafin{
+    display: inline-block;
+
+}
+
+nav .current-page{
+    display: inline-block;
+}
+
+nav .title-area{
+    padding-left: 0px;
+    padding-right: 20px;
+    margin-top: 15px;
+    width: 25vw;
+    min-width: 320px;
+    text-align: left;
+    margin-left: -50px; /* in large screens */
+}
+
+nav .description{
+    text-align: left;
+    color: grey;
+    flex-grow: 1;
+    padding-top: var(--small-space);
+    padding-left: var(--medium-space);
+    padding-right: var(--small-space);
+    border-left: grey;
+    border-width: 0px 0px 0px 1px;
+    border-style: dashed;
+    overflow: scroll;
+}
+
+.current-page-with-svg svg{
+    display: none;
+    fill: var(--paper-colour-darker);
+    height: 40px;
+    width: 40px;
+    padding-left: var(--smaller-space);
+    transition: fill 0.5s ease-in-out;
+    padding-bottom: var(--smaller-space);
+}
+
+@media screen and (max-width: 1000px){  
+    /*the nav seems to be changed here... but I'd like to go line 
+    by line and only keep the lines that have actually been changed... 
+    I have the sneeky suspicion that not everything has been changed*/    
+    nav{
+        height: 100px;
+        display: grid;
+        grid-template-columns: 135px 1fr;
+        grid-template-rows: 1fr 1fr;
+        grid-template-areas:
+        "menu title-area"
+        "menu description";
+        }
+       
+    nav .title-area{
+        display: flex;
+        flex-direction: column;
+        font-size: 1.1rem; 
+        grid-area: title-area;
+        width: auto;
+        min-width: auto;
+        margin-left: var(--medium-space);
+        margin-right: var(--medium-space);
+        margin-bottom: var(--smaller-space);
+    }
+
+    nav .description{
+        grid-area: description;
+        padding-top: 0;
+        z-index: 2;
+        font-size: 11px;
+    }
+}
+
+@media screen and (max-width: 700px){  
+    nav{
+        grid-template-areas:
+        "menu title-area"
+        "menu title-area";
+        gap: var(--medium-space);
+    }
+
+    nav .title-area{
+        font-size: clamp(0.65rem, 3.3vw, 1.8rem);
+        z-index: 2;
+        margin-right: var(--medium-space);
+        margin-left: var(--medium-space);
+    }    
+
+    nav .description{
+        position: absolute;
+        font-size: clamp(0.7rem, 3vw, 1rem);
+        top: 2px;
+        left: 100vw;
+        opacity: 0;
+        box-sizing: content-box;
+        /*there's an extra few pixels on small screens...*/
+        width: calc(100% - ( 136px + var(--small-space)* 2));
+        height: calc(102px - var(--small-space)* 2);
+        padding: var(--small-space);
+        background-color: rgb(14, 14, 14);
+        color: lightgray;
+        transition: left 0.5s ease-in-out, opacity 0.5s ease-in-out;
+        overflow: hidden;
+    }
+
+    nav .floating-nav-description{
+        opacity: 1;
+        left: 135px;
+        cursor: pointer;
+        overflow: scroll;
+    }
+
+    /* the arrow to show or hide content */
+    .current-page-with-svg svg{
+        display: block;
+    }
+
+    .current-page-with-svg svg:hover{
+        cursor: pointer;
+        fill: white;
+    }
+
+    .current-page-with-svg{
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: center;
+    }
+}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 44 44"
+   x="0px"
+   y="0px"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="noun-info-6177998.svg"
+   width="44"
+   height="44"
+   inkscape:version="1.3.2 (091e20e, 2023-11-25)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs2" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="1.888"
+     inkscape:cx="21.980932"
+     inkscape:cy="34.427966"
+     inkscape:window-width="1312"
+     inkscape:window-height="449"
+     inkscape:window-x="0"
+     inkscape:window-y="37"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg2" />
+  <path
+     fill-rule="evenodd"
+     clip-rule="evenodd"
+     d="M 22,4 C 12.0589,4 4,12.0589 4,22 4,31.9411 12.0589,40 22,40 31.9411,40 40,31.9411 40,22 40,12.0589 31.9411,4 22,4 Z M 0,22 C 0,9.8497 9.8497,0 22,0 34.1503,0 44,9.8497 44,22 44,34.1503 34.1503,44 22,44 9.8497,44 0,34.1503 0,22 Z m 16,-2 c 0,-1.1046 0.8954,-2 2,-2 h 2 c 2.2091,0 4,1.7909 4,4 v 8 h 2 c 1.1046,0 2,0.8954 2,2 0,1.1046 -0.8954,2 -2,2 h -4 -4 c -1.1046,0 -2,-0.8954 -2,-2 0,-1.1046 0.8954,-2 2,-2 h 2 v -8 h -2 c -1.1046,0 -2,-0.8954 -2,-2 z m 6,-3.8291 c 1.6569,0 3,-1.3431 3,-3 0,-1.6568 -1.3431,-3 -3,-3 -1.6569,0 -3,1.3432 -3,3 0,1.6569 1.3431,3 3,3 z"
+     id="path1" />
+</svg>

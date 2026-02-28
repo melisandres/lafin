@@ -1,0 +1,74 @@
+
+/* the following 4 style the center image
+c-image is in the html on each page, and contains:
+centre-image, which is a style placed on the figure
+that is echoed out via the php script, and contains
+both image and figcaption */
+.c-image{
+    grid-area: c-image;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.center-image{
+    display: flex;
+    flex-direction: column;
+    border-width: 0em;
+    width: 100%;
+}
+
+figcaption{
+    background-color: white;
+    padding-top: 10px;
+    text-align: right;
+    font-size: 10px;
+}
+ 
+.cell{
+    display: block; 
+    overflow: hidden;
+} 
+
+
+img {
+    max-height: 550px;
+    width: 100%;
+    border-width: 0em;
+    object-fit: contain;
+}
+
+@media screen and (max-width: 1000px){ 
+    .c-image{
+        flex-grow: 1;
+    }
+
+    .center-image{
+        margin: 0;
+/*         max-height: 60vh; */
+    }
+
+    img {
+        object-fit: cover; 
+        object-position: center;
+    }
+
+    figcaption{
+        padding: 10px;
+    }
+
+}
+
+@media screen and (max-width: 700px){
+    .c-image{
+        align-items:flex-start;
+    }
+    .center-image{
+        max-height: 60vh;
+    }
+    figcaption{
+        display: none;
+    }
+    img{
+        aspect-ratio: 1/1;
+    }
+}

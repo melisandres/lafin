@@ -1,2 +1,5 @@
 # macOS
 .DS_Store
+
+# Optional: ignore migration planning doc (remove if you want it tracked)
+MIGRATION-TIMELINE-PLAN.md

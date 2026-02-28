@@ -1,0 +1,17 @@
+/* Lafin – main entry. Mirrors legacy lafin/styles/main.css structure. */
+
+/* general */
+@import 'general/variables.css';
+@import 'general/styles.css';
+
+/* nav */
+@import 'nav/nav.css';
+@import 'nav/nav-menu.css';
+
+/* components */
+@import 'components/center-image.css';
+@import 'components/center-text.css';
+@import 'components/join-us.css';
+@import 'components/memory.css';
+@import 'components/time-line.css';
+@import 'components/sitemap.css';
