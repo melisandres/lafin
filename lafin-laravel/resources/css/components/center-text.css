@@ -20,11 +20,8 @@
     width: 100%;
 }
 
-/*inside the center text, there are multiple 
-parts, that are "collapsible"... well, not 
-exactly, but the different parts will be accessible
-via buttons that are given the "collapsible" class
-the code is built on W3's tutorial on collapsibles */
+/* Inside the center text, multiple parts are switchable via tabs.
+   Buttons with .c-text-tab control which .content panel is visible. */
 
 .archive-c-text{
     display: flex;
@@ -33,9 +30,8 @@ the code is built on W3's tutorial on collapsibles */
     width: 100%;
 }
 
-/* Style the button that is used to open and close 
-the collapsible content/stuff */
-.collapsible{
+/* Tab button (switches content panels) */
+.c-text-tab{
     background-color:whitesmoke;
     color: #999;
     cursor: crosshair;
@@ -50,19 +46,15 @@ the collapsible content/stuff */
     border-color: #ccc;
 }
 
-/* Add a background color to the button 
-if it is clicked on (add the .active class with JS), 
-and when you move the mouse over it (hover) */
-.collapsible:hover {
+.c-text-tab:hover {
     background-color: white;
     color: #444;
     font-weight: bolder;
 }
-.collapsible:focus {
+.c-text-tab:focus {
     outline: 0;
 }
-/*this is for the button in the c-text area that 
-opens the archive info currently being viewed*/
+/* Active tab (currently visible content) */
 .archive-info-active, .archive-info-active:hover{
     border-bottom: none;
     font-weight: bolder;
@@ -71,8 +63,7 @@ opens the archive info currently being viewed*/
     left: 20px;
 }
       
-/* Style the collapsible /stuff. 
-Note: hidden by default */
+/* Content panel (one per tab). Hidden by default. */
 .content{
     /* padding: 0 var(--smaller-space); */
     top: 60px;
@@ -97,14 +88,16 @@ Note: hidden by default */
 .content.content-exiting[data-exit-direction="left"] {
     left: 120%;
 }
-/* New content entering from the left (tab to the left of active) */
+/* New content entering from the left (tab to the left of active). No transition on initial state
+   so the panel jumps to -120% instantly; only the move to 0 is animated (avoids 120% → -120% slide). */
 .content.content-entering-from-left {
     left: -120%;
-    transition: left 0.7s ease-in-out;
+    transition: none;
     display: block;
 }
 .content.content-entering-from-left.content-entering-from-left-visible {
     left: 0;
+    transition: left 0.7s ease-in-out;
 }
 
 @media screen and (max-width: 1000px){  
@@ -131,7 +124,7 @@ Note: hidden by default */
         align-items: baseline;
     }
 
-    .collapsible{
+    .c-text-tab{
         height: 25px;
         font-size: 11px;
     }
@@ -184,17 +177,19 @@ Note: hidden by default */
         /* min-height: 28.5vh; */
     }
 
-    .content.content-exiting{
+    .c-text .content.content-exiting{
         left: -100%;
     }
-    .content.content-exiting[data-exit-direction="left"] {
+    .c-text .content.content-exiting[data-exit-direction="left"] {
         left: 100%;
     }
-    .content.content-entering-from-left {
+    .c-text .content.content-entering-from-left {
         left: -100%;
+        transition: none;
     }
-    .content.content-entering-from-left.content-entering-from-left-visible {
+    .c-text .content.content-entering-from-left.content-entering-from-left-visible {
         left: 0;
+        transition: left 0.7s ease-in-out;
     }
 
     .archive-info-active, .archive-info-active:hover{

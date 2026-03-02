@@ -1,22 +1,22 @@
 <div class="archive-c-text">	
-	<button type="button" class="collapsible">about</button>
+	<button type="button" class="c-text-tab">about</button>
 	<div class="content">
 		<p>Walls. We built our research with as large a scope as possible, as many researchers as we could manage with absolutely no funding. Embracing cross-disciplinary approaches and scientific agnosticism, this four-year expedition ties together anthropology, biology, dream research, travel, art, thought experiments, and glue-slathered popsicle sticks.</p>
 	</div>
 
-	<button type="button" class="collapsible">researcher's note</button>
+	<button type="button" class="c-text-tab">researcher's note</button>
 	<div class="content">
 		<h4>researcher's note</h4>
 		<p>In pulling together the team, Robert and I placed a special attention on differences in research approach. We considered the theme as a metaphor that could inform our collaborative practices.</p>
 	</div>	
 
-	<button type="button" class="collapsible">archivists' notes</button>
+	<button type="button" class="c-text-tab">archivists' notes</button>
 	<div class="content">
 		<h4>archivists' notes</h4>
 		<p>Although we're able to confirm that this research gave rise to a number of strange wall-like structures in and around the Boston area, where M. Kozlowski lives and works, we have not been able to acquire fuller documentation of research activities and notes pertinent to this multi-faceted work. We have come to believe that the archives are most likely being stored in the garage of the grandparents of one of the unnamed grad students who worked on this project in late 2014.</p>
 	</div>
 
-	<button type="button" class="collapsible">bios</button>
+	<button type="button" class="c-text-tab">bios</button>
 	<div class="content">
 		<h4>Fred Morse</h4>
 			<p>After a brief stint at the University of Rotterdam, where he did a post-doc in biometrics, Fred Morse got an adjunct position at a Wisconsin State College, and taught introductory classes while he earned a Masters of Computational Arts from Something Academy, combining his love of scientific illustrations with cross-disciplinary research practices.</p>  

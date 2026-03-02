@@ -1,11 +1,11 @@
 <div class="archive-c-text">	
-	<button type="button" class="collapsible">about</button>
+	<button type="button" class="c-text-tab">about</button>
 	<div class="content">
 		<p> On a winter night in 2000, <i>Postmodern Deconstruction of Death in the Hyperreal</i> brought together two artists/lecturers visiting from New York. Anita Beaumont and Frank Mayfield spent a week in Halifax, each preparing a body of work designed to culminate in a shared lecture/presentation.</p>
 		<p>The event was open to the public and presented in the Bell Auditorium of the Nova Scotia College of Art and Design, in Halifax NS.</p>
 	</div>
 
-	<button type="button" class="collapsible">artist statements</button>
+	<button type="button" class="c-text-tab">artist statements</button>
 	<div class="content">
 		<h4>Frank Mayfield</h4>
 		<p>Deconstruction is an act of construction.<br>
@@ -20,7 +20,7 @@
 		<p>I try to inject that clarity into my work. I combine photography, performance, and ceramics. I use these mediums to pull reality into focus, to peal back the layers and reveal the possibility of each moment to defy expectation and provoke wonder.</p>
 	</div>	
 
-	<button type="button" class="collapsible">recovered notes</button>
+	<button type="button" class="c-text-tab">recovered notes</button>
 	<div class="content">
 		<p><b>The lecture</b></p>
 		<p>(Frank)</p>
@@ -69,7 +69,7 @@
 		<p>In the moments prior to the lecture, as the attendees filter in, locate one of Anita's subjects, give them a bouquet, and instruct them to thank Anita publicly as she finishes her presentation.</p>
 	</div>
 
-	<button type="button" class="collapsible">bios</button>
+	<button type="button" class="c-text-tab">bios</button>
 	<div class="content">
 		<h4>Frank Mayfield</h4>
 		<p>Based in Chicago, Frank Mayfield divides her time between theoretical research, art making, and curatorial work. Her practice demonstrates her particular interest in the uncanny. Her methods outline experimental approaches to scientific research, placing a particular emphasis on a structural deconstruction of methodology.</p>

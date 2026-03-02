@@ -1,19 +1,19 @@
 <div class="archive-c-text">
 
-	<button type="button" class="collapsible">the work</button>
+	<button type="button" class="c-text-tab">the work</button>
 	<div class="content">
 		<h4></h4>
 		<p>While a resident at Lafin, Millefeuilles rummaged through the apartment, and set off on adventures through the streets of Halifax. His goal was to create and collect simple moments, moments he could document later, through drawings and collages. As his journal filled, it became clear to him that these moments were not to be presented in isolation, but rather as sister moments. He grouped them, so that they might imbue each other with meaning. He grouped them by day, but these temporal links developed and mutated into other kinds of pairings, triplings&mdash;connections that might allow a world of possibilities to emmerge between them.</p>
 		<p></p>
 	</div>
 	
-	<button type="button" class="collapsible">host</button>
+	<button type="button" class="c-text-tab">host</button>
 	<div class="content">
 		<h4></h4>
 		<p>Don't be fooled by the image of Millefeuilles rummaging through my drawers, Millefeuilles was a respectful and fantastic guest.</p>
 	</div>	
 
-	<button type="button" class="collapsible">one day</button>
+	<button type="button" class="c-text-tab">one day</button>
 	<div class="content">
 		<h4>a day in the residency</h4>
 		<p>	
@@ -28,7 +28,7 @@
 	</div>
 
 
-	<button type="button" class="collapsible">artist statement</button>
+	<button type="button" class="c-text-tab">artist statement</button>
 	<div class="content">
 		<h4>Millefeuilles</h4>
 		<p>Millefeuilles is a pastry. Born in Vienna, probably&mdash;or else France.</p> 

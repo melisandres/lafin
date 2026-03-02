@@ -21,7 +21,7 @@
                 </ul>
             </ul>
             <ul class="dropdown">
-                <li><a class="do dropbtn {{ in_array($page, ['residency', 'academics', 'presses', 'gallery', 'research']) ? 'active' : '' }}" href="#default">do</a></li>
+                <li><a class="do dropbtn {{ in_array($page, ['residency', 'academics', 'presses', 'gallery', 'research', 'memory']) ? 'active' : '' }}" href="#default">do</a></li>
                 <li>
                     <ul class="dropdown-content">
                         <li><a class="{{ $page === 'residency' ? 'active' : '' }}" href="{{ route('residency') }}">residency</a></li>
@@ -29,6 +29,7 @@
                         <li><a class="{{ $page === 'presses' ? 'active' : '' }}" href="{{ route('presses') }}">presses</a></li>
                         <li><a class="{{ $page === 'gallery' ? 'active' : '' }}" href="{{ route('gallery') }}">gallery</a></li>
                         <li><a class="{{ $page === 'research' ? 'active' : '' }}" href="{{ route('research') }}">research</a></li>
+                        <li><a class="{{ $page === 'memory' ? 'active' : '' }}" href="{{ route('memory') }}">memories</a></li>
                     </ul>
                 </li>
             </ul>

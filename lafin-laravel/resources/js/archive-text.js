@@ -1,18 +1,23 @@
+import { CONTENT_SLIDE_RUN } from './slide-transition.js';
+
 /**
- * Collapsible archive text sections within #c-text (e.g. lead vs full content).
+ * Tabbed archive text sections within #c-text (e.g. lead vs full content).
  * Constructor calls setup(). Also call setup() after injecting new #c-text HTML (e.g. from ArchiveRefresh).
+ * Uses the event bus to request slide transitions (contentSlide:run).
+ * @param {import('./event-bus.js').EventBus} eventBus - Event bus with SlideTransition subscribed to contentSlide:run.
  */
 export class ArchiveText {
-    constructor() {
-        this._clickHandler = this._handleCollapsibleClick.bind(this);
+    constructor(eventBus) {
+        this._eventBus = eventBus;
+        this._clickHandler = this._handleTabClick.bind(this);
         this._delegateAttached = false;
-        /** @type {Element|null} Currently active tab (.collapsible) */
+        /** @type {Element|null} Currently active tab (.c-text-tab) */
         this.active = null;
         this.setup();
     }
 
     /**
-     * Ensure one delegated listener on the container, and set initial state for current .collapsible elements.
+     * Ensure one delegated listener on the container, and set initial state for current .c-text-tab elements.
      * Safe to call multiple times (e.g. after replacing #c-text innerHTML).
      */
     setup() {
@@ -24,64 +29,49 @@ export class ArchiveText {
             this._delegateAttached = true;
         }
 
-        const coll = container.querySelectorAll('.collapsible');
-        if (!coll.length) return;
+        const tabs = container.querySelectorAll('.c-text-tab');
+        if (!tabs.length) return;
 
-        this.active = coll[0];
-        coll[0].classList.add('archive-info-active');
-        for (let i = 1; i < coll.length; i++) {
-            coll[i].nextElementSibling?.classList.add('invisible');
+        this.active = tabs[0];
+        tabs[0].classList.add('archive-info-active');
+        for (let i = 1; i < tabs.length; i++) {
+            tabs[i].nextElementSibling?.classList.add('invisible');
         }
     }
 
-    _handleCollapsibleClick(e) {
-        const el = e.target.closest('.collapsible');
+    _handleTabClick(e) {
+        const el = e.target.closest('.c-text-tab');
         if (!el) return;
 
         const lastActive = this.active;
-        if (lastActive && lastActive !== el) {
+        const nextContent = el.nextElementSibling;
+
+        const finish = () => {
+            const cText = document.querySelector('.c-text');
+            if (cText) cText.scrollTo({ top: 0, behavior: 'smooth' });
+            this.active = el;
+            el.classList.add('archive-info-active');
+        };
+
+        if (lastActive && lastActive !== el && nextContent) {
             const container = document.getElementById('c-text');
-            const tabs = container ? Array.from(container.querySelectorAll('.collapsible')) : [];
+            const tabs = container ? Array.from(container.querySelectorAll('.c-text-tab')) : [];
             const clickedIndex = tabs.indexOf(el);
             const activeIndex = tabs.indexOf(lastActive);
             const direction = clickedIndex < activeIndex ? 'left' : 'right';
 
             lastActive.classList.remove('archive-info-active');
             const lastContent = lastActive.nextElementSibling;
-            if (lastContent) {
-                lastContent.dataset.exitDirection = direction;
-                lastContent.classList.add('content-exiting');
-                setTimeout(() => {
-                    lastContent.classList.remove('content-exiting');
-                    lastContent.classList.add('invisible');
-                    delete lastContent.dataset.exitDirection;
-                }, 700);
-            }
 
-            const nextContent = el.nextElementSibling;
-            if (direction === 'left' && nextContent) {
-                nextContent.classList.add('content-entering-from-left');
-                nextContent.classList.remove('invisible');
-                requestAnimationFrame(() => {
-                    requestAnimationFrame(() => {
-                        nextContent.classList.add('content-entering-from-left-visible');
-                        setTimeout(() => {
-                            nextContent.classList.remove('content-entering-from-left', 'content-entering-from-left-visible');
-                        }, 700);
-                    });
-                });
-            } else if (nextContent) {
-                nextContent.classList.remove('invisible');
-            }
+            this._eventBus.emit(CONTENT_SLIDE_RUN, {
+                currentContent: lastContent || undefined,
+                nextContent,
+                direction,
+                onDone: finish,
+            });
         } else {
-            const nextContent = el.nextElementSibling;
             if (nextContent) nextContent.classList.remove('invisible');
+            finish();
         }
-        const cText = document.querySelector('.c-text');
-        if (cText) cText.scrollTo({ top: 0, behavior: 'smooth' });
-        setTimeout(() => {
-            this.active = el;
-            el.classList.add('archive-info-active');
-        }, 1);
     }
 }

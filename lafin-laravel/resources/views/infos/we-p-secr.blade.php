@@ -1,5 +1,5 @@
 <div class="archive-c-text">	
-	<button type="button" class="collapsible">what</button>
+	<button type="button" class="c-text-tab">what</button>
 	<div class="content">
 		<p>
 			Our annual board meetings are only tangentially 
@@ -15,7 +15,7 @@
 		</p>
 	</div>
 
-	<button type="button" class="collapsible">who</button>
+	<button type="button" class="c-text-tab">who</button>
 	<div class="content">
 		<p>
 			Our present board of directors is the heart of Lafin. 
@@ -25,12 +25,12 @@
 		</p>
 	</div>	
 
-	<button type="button" class="collapsible">why</button>
+	<button type="button" class="c-text-tab">why</button>
 	<div class="content">
 		<p class="different">to keep things moving along</p>
 	</div>
 
-	<button type="button" class="collapsible">where</button>
+	<button type="button" class="c-text-tab">where</button>
 	<div class="content">
 		<p>
 			Due to the great distances that separate most Lafin 
@@ -40,7 +40,7 @@
 		</p>
 	</div>
 
-	<button type="button" class="collapsible">when</button>
+	<button type="button" class="c-text-tab">when</button>
 	<div class="content">
 		<p>
 			Once a year, Lafin's boad of directors 
@@ -56,7 +56,7 @@
 			The details of this year's meeting are still undisclosed.
 		</p>  		
 	</div>
-	<button type="button" class="collapsible">no how</button>
+	<button type="button" class="c-text-tab">no how</button>
 	<div class="content">
 		<p>Five "w"s.<br>No "h."</p>  
 		<div class="different">

@@ -1,5 +1,5 @@
 <div class="archive-c-text">	
-	<button type="button" class="collapsible">about</button>
+	<button type="button" class="c-text-tab">about</button>
 	<div class="content">
 		<p>Our 1986 Château Eustache delivers a delicate aroma of 
 		crushed sour cherry and wild grape. Its base notes of 
@@ -20,7 +20,7 @@
 	
 	</div>
 
-	<button type="button" class="collapsible">archivists</button>
+	<button type="button" class="c-text-tab">archivists</button>
 	<div class="content">
 		<h4>Château Eustache</h4>
 		<p>If you are ever invited to the Mayfield or Ruggenbaum
@@ -36,7 +36,7 @@
 		wine sign. </p>
 	</div>	
 
-	<button type="button" class="collapsible">the Paquets</button>
+	<button type="button" class="c-text-tab">the Paquets</button>
 	<div class="content">
 		<h4>Les Paquets</h4>
 		<p>For over three generations, the Paquets have been preparing and 

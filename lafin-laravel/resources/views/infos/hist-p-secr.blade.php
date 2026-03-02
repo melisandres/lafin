@@ -1,5 +1,5 @@
 <div class="archive-c-text">	
-	<button type="button" class="collapsible">about</button>
+	<button type="button" class="c-text-tab">about</button>
 	<div class="content">
 	<p>On the shady patches of sidewalk across from the residency, on the long subway 
 	ride towards the Education Wing, through the orange-lit crack in the 
@@ -12,7 +12,7 @@
 	the lines of our journeys.</p>
 	</div>
 
-	<button type="button" class="collapsible">archivist statement</button>
+	<button type="button" class="c-text-tab">archivist statement</button>
 	<div class="content">
 		<h4>the inbetween</h4>
 		<p>In seeking out institutional archives, we are often given a mish 

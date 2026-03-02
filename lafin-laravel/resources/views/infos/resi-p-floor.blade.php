@@ -1,11 +1,11 @@
 <div class="archive-c-text">	
-	<button type="button" class="collapsible">about</button>
+	<button type="button" class="c-text-tab">about</button>
 	<div class="content">
 		<p>In the early 2000's, board member Mélisandre Schofield began hosting informal artist residencies in her home. Although these were not exactly thought of as residencies, and were organized with a fluidity and spontaneity that becomes difficult to maintain over time, this experience shaped what later became <i>the middle room</i> residency, and all its future incarnations.</p>
 		<p></p>
 	</div>
 
-	<button type="button" class="collapsible">host statement</button>
+	<button type="button" class="c-text-tab">host statement</button>
 	<div class="content">
 		<h4>naming things later</h4>
 		<i><p>"Between 1999 and 2003, I was renting short-term, subletting, sharing with roomates, moving a lot, and I felt particularly lucky when the parts of the floor that were mine had a length and a width that could accomodate a small matt where a guest could sleep."</p>
@@ -13,7 +13,7 @@
 		<p>-Mélisandre Schofield</p>
 	</div>	
 
-	<button type="button" class="collapsible">notes</button>
+	<button type="button" class="c-text-tab">notes</button>
 	<div class="content">
 		<h4>recovered notes:</h4>
 		<p><i>"Thanks for your sucky floor. See ya in hell."</i></p>

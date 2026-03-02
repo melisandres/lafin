@@ -1,5 +1,5 @@
 <div class="archive-c-text">	
-	<button type="button" class="collapsible">about</button>
+	<button type="button" class="c-text-tab">about</button>
 	<div class="content">
 	<p>"The Board was able to get away for longer
 	that year. The cottage had bed-sized rooms lining
@@ -18,7 +18,7 @@
 	<p>-V. Knee</p>
 	</div>
 
-	<button type="button" class="collapsible">archivist statement</button>
+	<button type="button" class="c-text-tab">archivist statement</button>
 	<div class="content">
 		<h4>A stretch of highway</h4>
 		<h5>somewhere between Moncton and Edmundston, in New Brunswick .</h5>

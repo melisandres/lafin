@@ -1,10 +1,10 @@
 <div class="archive-c-text">	
-	<button type="button" class="collapsible">about</button>
+	<button type="button" class="c-text-tab">about</button>
 	<div class="content">
 	<p>Fullscript evaluates his life, as it stacks like tetris pieces into a moving truck going nowhere.</p>
 	</div>
 
-	<button type="button" class="collapsible">statement</button>
+	<button type="button" class="c-text-tab">statement</button>
 	<div class="content">
 		<h4>post hoc artist statement</h4>
 		<p>I was grateful to not have a lot of stuff--although it did feel like quite a bit when it was all in one place. If I were to make this work now, it might actually have to culminate with a move whether that was the original intent or not.</p>
@@ -13,14 +13,14 @@
 		like a lemon sliced open with a sharp knife, as opposed to an orange pulled apart with fingernails.</p>
 	</div>	
 
-	<button type="button" class="collapsible">notes</button>
+	<button type="button" class="c-text-tab">notes</button>
 	<div class="content">
 		<h4>residency notes:</h4>
 		<p>M. Fullscript sure scratched up that moving truck. But he returned it pristine. How did he do it? I remember him calling me up in the middle of the night to complain about how hot it was, trying to sleep in there. I wasn't far, he'd parked the truck in my neighbourhood that night. I'd given him a key, so that he had access to my building's bathroom. I brought a ladder, and we climbed up to the top, set up his air mattress on the truck roof, and drank wine until the sun came up.</p>
 	</div>
 
 
-	<button type="button" class="collapsible">bio</button>
+	<button type="button" class="c-text-tab">bio</button>
 	<div class="content">
 		<h4>Francis Fullscript</h4>
 		<p>Born in Rhodes Island, Fullscript studied Fine Arts at Concordia University in Montreal. He went on to exhibit in Charlottetown PEI, and Dawson City Yukon. He works from a hyper-personalized approach to politics, and an emotionally rich dive into precepts of anarchy. </p>  		

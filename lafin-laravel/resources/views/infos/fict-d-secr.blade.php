@@ -1,5 +1,5 @@
 <div class="archive-c-text">	
-	<button type="button" class="collapsible">by fiction</button>
+	<button type="button" class="c-text-tab">by fiction</button>
 	<div class="content">
 		<p>
 			So much is afforded by the guise of fiction&mdash;by the 
@@ -18,7 +18,7 @@
 		</p>
 	</div>
 
-	<button type="button" class="collapsible">you mean fake?</button>
+	<button type="button" class="c-text-tab">you mean fake?</button>
 	<div class="content">
 		<h4>on being fake: </h4>
 		<p>
@@ -58,7 +58,7 @@
 		</p>
 	</div>
 
-	<button type="button" class="collapsible">or literary?</button>
+	<button type="button" class="c-text-tab">or literary?</button>
 	<div class="content">
 		<h4>the <i>literary</i> theory</h4>
 		<p>
@@ -72,7 +72,7 @@
 		</p>
 	</div>
 
-	<button type="button" class="collapsible">I don't understand</button>
+	<button type="button" class="c-text-tab">I don't understand</button>
 	<div class="content">
 		<h4></h4>
 		<p>

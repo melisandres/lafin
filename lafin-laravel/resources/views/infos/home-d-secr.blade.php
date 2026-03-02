@@ -1,6 +1,6 @@
 <div class="archive-c-text">
 	
-	<button type="button" class="collapsible">about</button>
+	<button type="button" class="c-text-tab">about</button>
 	<div class="content">
 		<p>
 		Lafin (pronounced like <i>the end</i> in French) 
@@ -20,7 +20,7 @@
 		</p>
 		</div>
 
-	<button type="button" class="collapsible">working from home (2021)</button>
+	<button type="button" class="c-text-tab">working from home (2021)</button>
 	<div class="content">
 		<h4>Welcome to our homes : local restrictions apply</h4>
 		<p>
@@ -38,7 +38,7 @@
 		</p>
 	</div>
 
-	<button type="button" class="collapsible">our archivists</button>
+	<button type="button" class="c-text-tab">our archivists</button>
 	<div class="content">
 		<h4>the archiving</h4>
 		<p>"When, at our last annual general meeting, it was 

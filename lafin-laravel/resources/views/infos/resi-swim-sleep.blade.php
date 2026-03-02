@@ -1,10 +1,10 @@
 <div class="archive-c-text">	
-	<button type="button" class="collapsible">about</button>
+	<button type="button" class="c-text-tab">about</button>
 	<div class="content">
 	<p>As artist in residence of the Closet Residency, a one-time offshoot residency program, organized by Vincent Applebee, while he was an artist in residence at Lafin's Middle Room residency</p>
 	</div>
 
-	<button type="button" class="collapsible">artist statement</button>
+	<button type="button" class="c-text-tab">artist statement</button>
 	<div class="content">
 		<p>I don't think there are audiences; I think there are just witnesses, snoops, and small communities who witness and snoop on each other.</p>
 		<p>The further isolating our society becomes, the more forbidden our narratives. We are pocketed into distinct categories. Within our demographic ranges there are specifically manufactured narratives to keep us occupied.</p>
@@ -12,7 +12,7 @@
 		<p>I'm in the business of forbidden narratives. The kinds of narratives that travel without passports.</p>
 	</div>
 
-	<button type="button" class="collapsible">more info</button>
+	<button type="button" class="c-text-tab">more info</button>
 	<div class="content">
 		<h4>More about<i>Sleeping with a Monster in the Closet</i></h4>
 		<p>I wanted to write something non-generational by using some the the structures that inform the typical children's story, and then slipping in difficult imagery, a dubious narrative flow, and a premise that didn't give a clear moral framework.</p>
@@ -21,14 +21,14 @@
 		<p>In a similar way, to read a narrative that breaks down cause and effect into a general state of mind, creates a space that calls for reinventing the text continually, instead of remembering the text.</p>
 	</div>	
 
-	<button type="button" class="collapsible">excerpt</button>
+	<button type="button" class="c-text-tab">excerpt</button>
 	<div class="content">
 		<h4>They all jumped over a fence. Over, and over, and over...</h4>
 		<p></p>
 	</div>
 
 
-	<button type="button" class="collapsible">bio</button>
+	<button type="button" class="c-text-tab">bio</button>
 	<div class="content">
 		<h4>Jeremy Swimmer</h4>
 			<p>With no formal training, and few preconceptions, Jeremy Swimmer's work stands far from that of the mainstream in cross-generational literature. Jeremy's focus on the role of narrative and the book object within social frameworks pushes him into strange literary backroads.</p>

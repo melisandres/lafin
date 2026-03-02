@@ -69,15 +69,330 @@ body.memory .memory-page {
     stroke-width: 2px;
 }
 
+/* Focused node (clicked card): matches .view-memory-panel__card--active colour */
+.memory-page__viz circle.focused {
+    fill: var(--memory-focused-fill);
+    stroke: var(--memory-focused-stroke);
+    stroke-width: 2px;
+}
+
 /* Intro overlaid at top of viz; pointer-events: none so clicks pass through to D3 */
-.memory-page__intro--overlay {
+/* Replaced by add-memory-panel pill – styles below */
+
+/* Add memory pill – top-left, same look as view-memories pill */
+.add-memory-panel {
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
-    z-index: 1;
+    bottom: 0;
+    z-index: 11;
     pointer-events: none;
-    padding: var(--medium-space, 20px);
+}
+
+.add-memory-panel__trigger {
+    pointer-events: auto;
+    position: absolute;
+    top: var(--medium-space, 20px);
+    left: var(--medium-space, 20px);
+    padding: 0.5em 1em;
+    border: none;
+    border-radius: 9999px;
+    background: rgba(0, 0, 0, 0.15);
+    font-family: var(--primary-font);
+    font-size: var(--medium-font, 1.2rem);
+    color: inherit;
+    cursor: pointer;
+    appearance: none;
+}
+
+.add-memory-panel__trigger:hover {
+    background: rgba(0, 0, 0, 0.22);
+}
+
+.add-memory-panel__panel {
+    pointer-events: auto;
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: min(400px, 92vw);
+    /* Bounded by viewport height; inner body scrolls */
+    max-height: 70vh;
+    background: var(--paper-colour-darker, rgb(241, 241, 208));
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    box-sizing: border-box;
+    flex-direction: column;
+}
+
+.add-memory-panel--open .add-memory-panel__panel {
+    display: flex;
+    min-height: 0;
+}
+
+.add-memory-panel--open .add-memory-panel__trigger {
+    display: none;
+}
+
+.add-memory-panel__close {
+    position: absolute;
+    top: var(--smaller-space, 10px);
+    right: var(--smaller-space, 10px);
+    width: 2em;
+    height: 2em;
+    padding: 0;
+    border: none;
+    background: transparent;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: inherit;
+    cursor: pointer;
+    opacity: 0.8;
+    appearance: none;
+}
+
+.add-memory-panel__close:hover {
+    opacity: 1;
+}
+
+.add-memory-panel__body {
+    padding: var(--medium-space, 20px) 0 var(--medium-space, 20px) 0;
+    padding-top: 2.5em;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Progress tabs: one per section, row at top (like c-text tabs) */
+.add-memory-panel__progress {
+    display: flex;
+    padding: 0 30px 0 30px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--smaller-space, 10px);
+    margin-bottom: var(--small-space, 12px);
+}
+
+.add-memory-panel__progress-tab {
+    padding: 4px 10px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.06);
+    font-family: var(--primary-font);
+    font-size: var(--small-font, 0.9rem);
+    color: inherit;
+    cursor: pointer;
+    appearance: none;
+}
+
+.add-memory-panel__progress-tab:hover {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.add-memory-panel__progress-tab--active,
+.add-memory-panel__progress-tab--active:hover {
+    background: var(--paper-colour-darker, rgb(241, 241, 208));
+    border-color: rgba(0, 0, 0, 0.3);
+    font-weight: 600;
+}
+
+/* Arrow nav: [prev] form [next] */
+.add-memory-panel__nav-wrap {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0;
+    flex: 1;
+    min-width: 0;
+}
+
+.add-memory-panel__arrow {
+    flex-shrink: 0;
+    width: 2rem;
+    padding: 0;
+    border: 1px solid rgba(0, 0, 0, 0);
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0);
+    font-size: 1.5rem;
+    line-height: 1;
+    color: inherit;
+    cursor: pointer;
+    appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.add-memory-panel__arrow:hover:not(:disabled) {
+    color: rgb(171, 146, 146)
+}
+
+.add-memory-panel__arrow--disabled,
+.add-memory-panel__arrow:disabled {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.add-memory-panel__nav-wrap .add-memory-panel__form {
+    flex: 1;
+    min-width: 0;
+}
+
+.add-memory-panel__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--smaller-space, 10px);
+}
+
+/* Slider: same pattern as archive-c-text ([tab][content][tab][content][tab][content]); .archive-info-active + .content drives visibility.
+   Only clip horizontally so vertical overflow from tall steps can be scrolled by the body. */
+.add-memory-panel__slider {
+    position: relative;
+    min-height: 12em;
+}
+
+.add-memory-panel__slider .c-text-tab {
+    display: none;
+}
+
+.add-memory-panel__slider .add-memory-panel__step {
+    top: 0;
+}
+
+/* Two inputs per step; steps are .content for slide transition.
+   Keep flex so labels/inputs share the same flow (center-text sets .archive-info-active + .content to display: block). */
+.add-memory-panel__step,
+.add-memory-panel__slider .content.add-memory-panel__step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--smaller-space, 10px);
+}
+
+.add-memory-panel__label {
+    font-family: var(--primary-font);
+    font-size: var(--small-font, 0.9rem);
+    color: inherit;
+}
+
+/* Use padding so spacing shows on first paint (margin can collapse or not apply until reflow) */
+.add-memory-panel__label:not(:first-child) {
+    padding-top: var(--medium-space, 12px);
+}
+
+.add-memory-panel__input {
+    width: 100%;
+    padding: var(--smaller-space, 10px);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 6px;
+    font-family: var(--primary-font);
+    font-size: var(--small-font, 0.9rem);
+    color: inherit;
+    background: var(--paper-colour, rgb(247, 247, 231));
+    box-sizing: border-box;
+}
+
+.add-memory-panel__input::placeholder {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+.add-memory-panel__input:focus {
+    outline: none;
+    border-color: var(--add-memory-input-focus, orange);
+    box-shadow: 0 0 0 2px var(--add-memory-input-focus, orange);
+}
+
+.add-memory-panel__textarea {
+    width: 100%;
+    min-height: 6em;
+    padding: var(--smaller-space, 10px);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 6px;
+    font-family: var(--primary-font);
+    font-size: var(--small-font, 0.9rem);
+    color: inherit;
+    background: var(--paper-colour, rgb(247, 247, 231));
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+.add-memory-panel__textarea::placeholder {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+.add-memory-panel__textarea:focus {
+    outline: none;
+    border-color: var(--add-memory-input-focus, orange);
+    box-shadow: 0 0 0 2px var(--add-memory-input-focus, orange);
+}
+
+.add-memory-panel__checkbox-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--smaller-space, 10px);
+}
+
+.add-memory-panel__checkbox {
+    flex-shrink: 0;
+    margin-top: 22px;
+    width: 1.2em;
+    height: 1.2em;
+    accent-color: var(--add-memory-input-focus, orange);
+    cursor: pointer;
+}
+
+.add-memory-panel__label--checkbox {
+    flex: 1;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.add-memory-panel__submit {
+    margin-top: var(--small-space, 12px);
+    padding: 0.6em 1em;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: 6px;
+    background: var(--paper-colour-darker, rgb(241, 241, 208));
+    font-family: var(--primary-font);
+    font-size: var(--small-font, 0.9rem);
+    color: inherit;
+    cursor: pointer;
+    appearance: none;
+}
+
+.add-memory-panel__submit:hover {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+.add-memory-panel__submit:focus {
+    outline: none;
+    border-color: var(--add-memory-input-focus, orange);
+    box-shadow: 0 0 0 2px var(--add-memory-input-focus, orange);
+}
+
+@media (min-width: 700px) {
+    .add-memory-panel--open .add-memory-panel__panel {
+        width: min(380px, 40vw);
+        max-height: 80vh;
+        top: var(--medium-space, 20px);
+        left: var(--medium-space, 20px);
+    }
+}
+
+@media (max-width: 699px) {
+    .add-memory-panel--open .add-memory-panel__panel {
+        left: var(--medium-space, 20px);
+        right: var(--medium-space, 20px);
+        width: auto;
+        min-width: min(400px, 92vw);
+        /* Keep room for the view-memory panel at the bottom on small screens */
+        max-height: 45vh;
+        top: var(--medium-space, 20px);
+        border-radius: 12px;
+    }
 }
 
 .memory-page__lead {
@@ -86,4 +401,161 @@ body.memory .memory-page {
     color: inherit;
     max-width: 40em;
     margin: 0;
+}
+
+/* Memory panel: pill (collapsed) and expandable panel (side ≥700px, bottom <700px) */
+.view-memory-panel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 12;
+    pointer-events: none;
+}
+
+.view-memory-panel__trigger,
+.view-memory-panel__panel {
+    pointer-events: auto;
+}
+
+.view-memory-panel__trigger {
+    position: absolute;
+    bottom: var(--medium-space, 20px);
+    right: var(--medium-space, 20px);
+    padding: 0.5em 1em;
+    border: none;
+    border-radius: 9999px;
+    background: rgba(0, 0, 0, 0.15);
+    font-family: var(--primary-font);
+    font-size: var(--medium-font, 1.2rem);
+    color: inherit;
+    cursor: pointer;
+    appearance: none;
+}
+
+.view-memory-panel__trigger:hover {
+    background: rgba(0, 0, 0, 0.22);
+}
+
+.view-memory-panel__panel {
+    display: none;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: min(400px, 92vw);
+    max-height: 70%;
+    background: var(--paper-colour-darker, rgb(241, 241, 208));
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    box-sizing: border-box;
+    flex-direction: column;
+}
+
+.view-memory-panel--open .view-memory-panel__panel {
+    display: flex;
+}
+
+.view-memory-panel--open .view-memory-panel__trigger {
+    display: none;
+}
+
+.view-memory-panel__close {
+    position: absolute;
+    top: var(--smaller-space, 10px);
+    right: var(--smaller-space, 10px);
+    width: 2em;
+    height: 2em;
+    padding: 0;
+    border: none;
+    background: transparent;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: inherit;
+    cursor: pointer;
+    opacity: 0.8;
+    appearance: none;
+}
+
+.view-memory-panel__close:hover {
+    opacity: 1;
+}
+
+.view-memory-panel__body {
+    padding: var(--medium-space, 20px);
+    padding-top: 2.5em;
+    overflow: auto;
+    flex: 1;
+    min-height: 0;
+}
+
+.view-memory-panel__cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--small-space, 15px);
+}
+
+.view-memory-panel__card {
+    padding: var(--small-space, 15px);
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: 6px;
+    font-family: var(--primary-font);
+    font-size: var(--small-font, 0.9rem);
+    color: inherit;
+}
+
+.view-memory-panel__card--active {
+    background: var(--memory-focused-fill);
+    border: 1px solid var(--memory-focused-stroke);
+}
+
+.view-memory-panel__empty {
+    margin: 0;
+    font-family: var(--primary-font);
+    font-size: var(--small-font, 0.9rem);
+    color: inherit;
+    opacity: 0.8;
+}
+
+/* Inline SVG circle matching unselected viz dot (click target hint) */
+.view-memory-panel__empty-dot {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: middle;
+}
+
+.view-memory-panel__empty-dot circle {
+    fill: rgba(0, 0, 0, 0.12);
+    stroke: rgba(0, 0, 0, 0.25);
+    stroke-width: 1;
+}
+
+@media (min-width: 700px) {
+    .view-memory-panel--open .view-memory-panel__panel {
+        width: min(380px, 40vw);
+        max-height: 80%;
+        bottom: var(--medium-space, 20px);
+        right: var(--medium-space, 20px);
+    }
+}
+
+@media (max-width: 699px) {
+     .view-memory-panel--open.view-memory-panel {
+        left: var(--medium-space, 20px);
+        right: var(--medium-space, 20px);
+        bottom: var(--medium-space, 20px);
+    } 
+
+    .view-memory-panel--open .view-memory-panel__panel {
+        left: 0;
+        right: 0;
+        width: 100%;
+        /* Leave vertical room for the add-memory panel above on small screens */
+        max-height: 45vh;
+        bottom: 0;
+        right: 0;
+        border-radius: 12px 12px 0 0;
+    }
 }

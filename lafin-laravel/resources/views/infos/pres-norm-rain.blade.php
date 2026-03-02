@@ -1,10 +1,10 @@
 <div class="archive-c-text">	
-	<button type="button" class="collapsible">about</button>
+	<button type="button" class="c-text-tab">about</button>
 	<div class="content">
 	<p>In this era of doomsday meteorology, emerges a strange subgroup of citizen scientists measuring rain, not with modern day tools and technologies, not even with pre-modern instruments. This is a careful and long-term study by those who use just their bodies, or hand-made apparatus, or a mug full of coffee, to delve into the phenomenological study of the thinning line between rain and hail.</p>
 	</div>
 
-	<button type="button" class="collapsible">statement</button>
+	<button type="button" class="c-text-tab">statement</button>
 	<div class="content">
 		<h4>We do whatever it is we do</h4>
 		<p>When Bob Jones came to me with his two-year plan to go for a walk every time it rained, I didn't get it. Nope, I didn't get it at all. What's more, he made a point of the fact that he was not planning on using any special gear. "No umbrellas!" He said, "no raincoat, no gumboots, no hat of any kind." The bugger was convinced that we were getting hailed on way more often than the people at the weather services were admitting to, and that the only real way to tell the difference between rain and hail was to consider the feel of it on bare skin.</p>
@@ -12,7 +12,7 @@
 		<p>There aren't any scientists in our group--well, Marie Bishop is a dentist, if that counts as anything. But most of us have been keen on sticking to the plan, collecting our observations, and doing what they call <i>citizen science</i>, which we like to think may have its uses someday, for someone. A few of us even have some background in writing, so now that some of us have moved on, I figured it might make for an interesting read.</p>
 	</div>	
 
-	<button type="button" class="collapsible">notes</button>
+	<button type="button" class="c-text-tab">notes</button>
 	<div class="content">
 		<h4>Bob Jones:</h4>
 		<p>-If it rains and I'm awake, I leave the house in whatever I'm wearing--unless it's indecent, nobody needs to see that! I slip into the galoshes I leave by the door, and I knock on my buddy Em's front window. He's a lazy one this guy--I usually wait for him a good five minutes. Then we go to the river. The rain never feels that bad when you're standing by the river. Sometimes we bring the fishing rods.</p>
@@ -26,7 +26,7 @@
 		<p>I collect the rain water, and I bake bread with it. I only bake after I've accumulated enough rainwater for a loaf or two. I eat half of the bread myself, and feed the other half to the pigeons. There are many ways to gather rain water, but I've found the best has been  to hang clean ultra absorbent fabric on the clothesline. I'm not worried about microbes or dust. I figure, if it's in the air, I breath it in anyway, If I think about it half a minute, I basically bathe in it. Besides, we can only go so far with all these aseptic notions about the good life. Life arose from the murky swamps. I look inside people's mouths for a living. I have to tell you, that changes how you think about cleanliness, and about the cleanliness of what you put into your mouth vs the cleanliness of the environment you're bringing that thing into. Oh, and when I don't gather enough water for bread, I just brew it into my morning coffee.</p>
 	</div>
 
-	<button type="button" class="collapsible">bio</button>
+	<button type="button" class="c-text-tab">bio</button>
 	<div class="content">
 		<h4>Bob Jones:</h4>
 		<p>To say that Bob founded this ragtag team of <i>citizen scientists</i> might be overstating the level of foresight he brought to it, however any other framing would be to downplay his importance in leading this project. Long-time amateur meteorologist, Bob has invited a brave but small group of International to join him on his search. The retired private detective, grandfather of eight, and father of three, makes a mean peach cobbler, and an even meaner lamb-mint stew.</p>
